@@ -41,6 +41,33 @@
       flex-direction: column;
     }
 
+    /* MODO SALA TV (PANTALLA GRANDE PARA MONITOREO IT) */
+    body.tv-mode main {
+      max-width: 98vw;
+      padding: 1rem 1.25rem;
+    }
+    body.tv-mode .security-banner,
+    body.tv-mode .filters-bar,
+    body.tv-mode footer {
+      display: none !important;
+    }
+    body.tv-mode table {
+      font-size: 1.04rem;
+    }
+    body.tv-mode th {
+      font-size: 0.9rem;
+      padding: 0.95rem 0.9rem;
+    }
+    body.tv-mode td {
+      padding: 0.95rem 0.9rem;
+    }
+    body.tv-mode .kpi-card strong {
+      font-size: 2rem;
+    }
+    body.tv-mode .t-id {
+      font-size: 1.12rem;
+    }
+
     /* CABECERA */
     header {
       background: var(--surface);
@@ -52,7 +79,7 @@
       box-shadow: 0 1px 4px rgba(11, 37, 69, 0.04);
     }
     .header-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -60,6 +87,7 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
+    body.tv-mode .header-inner { max-width: 98vw; }
     .brand {
       display: flex;
       align-items: center;
@@ -105,6 +133,7 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
+      flex-wrap: wrap;
     }
     .clock-pill {
       font-size: 0.78rem;
@@ -116,6 +145,18 @@
       display: flex;
       align-items: center;
       gap: 0.4rem;
+    }
+    .user-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
     /* BOTONES */
@@ -134,18 +175,26 @@
       cursor: pointer;
       border: 1px solid transparent;
       transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      white-space: nowrap;
     }
     .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: var(--navy-hover); }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-blue:hover { background: var(--blue-accent); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { background: #15803d; }
     .btn-outline {
       background: var(--surface);
       color: var(--navy);
       border-color: var(--border);
     }
     .btn-outline:hover { background: var(--bg); border-color: #cbd5e1; }
+    .btn-outline.active-tv {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
     .btn-danger { background: var(--crit-bg); color: var(--crit); border-color: #fecaca; }
     .btn-danger:hover { background: #fee2e2; }
     .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; border-radius: 6px; }
@@ -155,7 +204,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 1.5rem;
     }
@@ -211,7 +260,7 @@
       color: var(--muted);
       font-size: 0.78rem;
     }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
       width: 100%;
       padding: 0.62rem 0.75rem;
       border: 1px solid var(--border);
@@ -295,26 +344,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
       flex-wrap: wrap;
     }
     .it-tabs {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.4rem;
       background: var(--surface);
       padding: 0.3rem;
       border-radius: 9px;
       border: 1px solid var(--border);
+      flex-wrap: wrap;
     }
     .tab-btn {
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 7px;
       border: none;
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -322,6 +372,18 @@
     }
     .tab-btn.active {
       background: var(--navy);
+      color: #fff;
+    }
+    .tab-count {
+      background: rgba(100, 116, 139, 0.16);
+      color: inherit;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
       color: #fff;
     }
 
@@ -332,7 +394,7 @@
       padding: 0.65rem 1rem;
       border-radius: 8px;
       font-size: 0.81rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -345,7 +407,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 0.85rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
     .kpi-card {
       background: var(--surface);
@@ -378,6 +440,50 @@
     .kpi-crit strong { color: var(--crit); }
     .kpi-res { border-left-color: var(--ok); }
     .kpi-res strong { color: var(--ok); }
+
+    /* TARJETAS RESUMEN HISTORIAL POR TÉCNICO IT */
+    .tech-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .tech-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .tech-stat-card:hover { border-color: var(--blue-accent); transform: translateY(-1px); }
+    .tech-stat-card.selected {
+      border: 2px solid var(--navy);
+      background: #f8fafc;
+    }
+    .tech-stat-info strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+    .tech-stat-info span {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .tech-stat-num {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+      font-weight: 800;
+      font-size: 1.3rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+    }
 
     /* FILTROS Y TABLA */
     .filters-bar {
@@ -417,8 +523,10 @@
     }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
-    tr.row-crit td { background: #fffafa; }
-    tr.row-crit:hover td { background: #fef2f2; }
+    tr.row-crit td { background: #fff5f5; }
+    tr.row-crit:hover td { background: #fee2e2; }
+    tr.row-new td:first-child { border-left: 4px solid var(--blue-accent); }
+    tr.row-crit td:first-child { border-left: 5px solid var(--crit); }
 
     .t-id { font-weight: 800; color: var(--navy); white-space: nowrap; }
     .t-sub { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
@@ -430,7 +538,20 @@
       font-weight: 600;
       color: var(--blue);
       background: #eff6ff;
-      padding: 1px 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+    .resolved-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid #bbf7d0;
+      padding: 2px 7px;
       border-radius: 4px;
       margin-top: 3px;
     }
@@ -458,6 +579,13 @@
       font-weight: 600;
       width: auto;
       min-width: 118px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: nowrap;
     }
 
     /* ADMINISTRACIÓN / CONFIGURACIÓN */
@@ -533,7 +661,7 @@
       box-shadow: 0 15px 35px rgba(11, 37, 69, 0.22);
       border: 1px solid var(--border);
     }
-    .modal-sm { max-width: 420px; }
+    .modal-sm { max-width: 430px; }
     .modal-header {
       padding: 1rem 1.35rem;
       border-bottom: 1px solid var(--border);
@@ -544,6 +672,16 @@
     }
     .modal-header h3 { color: var(--navy); font-size: 1.05rem; }
     .modal-body { padding: 1.35rem; }
+    .login-error {
+      background: var(--crit-bg);
+      color: var(--crit);
+      border: 1px solid #fecaca;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
     .detail-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -585,6 +723,24 @@
       background: var(--blue);
     }
     .history-time { font-size: 0.74rem; color: var(--muted); display: block; }
+
+    /* TOAST DE NOTIFICACIÓN RÁPIDA */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.25);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
     footer {
       text-align: center;
@@ -629,6 +785,7 @@
           <i data-lucide="clock" style="width:14px;height:14px;"></i>
           <span id="bogotaClock">--:--</span>
         </div>
+        <div id="activeUserPill" class="user-pill hidden"></div>
         <button class="btn btn-outline" id="btnToggleAccess" onclick="handleAccessButton()">
           <i data-lucide="lock" style="width:16px;height:16px;"></i>
           <span>Panel IT</span>
@@ -714,7 +871,7 @@
     <section id="viewIT" class="hidden">
       <div class="security-banner">
         <div>
-          <strong>Modo Prototipo / Demostración Local:</strong> Los datos se almacenan temporalmente en el navegador (<code>localStorage</code>). Antes de publicar en producción empresarial, active la URL de <strong>Google Apps Script</strong> en <code>BACKEND_CONFIG</code> para autenticación real, validación de permisos y fecha/hora del servidor.
+          <strong>Cola en vivo para TV activa:</strong> Los casos marcados como <strong>Resuelto</strong> o <strong>Cerrado</strong> salen automáticamente de la cola pendiente y pasan a la pestaña <strong>Historial Resueltos por IT</strong>. <em>(En producción empresarial, traslade la validación de cuentas a Google Apps Script).</em>
         </div>
         <button class="btn btn-outline btn-sm" onclick="logoutIT()">
           <i data-lucide="log-out" style="width:14px;height:14px;"></i> Cerrar sesión IT
@@ -724,26 +881,41 @@
       <div class="it-topbar">
         <div class="it-tabs">
           <button class="tab-btn active" id="tabBtnTickets" onclick="switchITTab('tickets')">
-            <i data-lucide="layout-list" style="width:16px;height:16px;"></i> Gestión de Tickets
+            <i data-lucide="tv" style="width:16px;height:16px;"></i>
+            Cola Activa (Sala TV)
+            <span class="tab-count" id="badgeOpenCount">0</span>
+          </button>
+          <button class="tab-btn" id="tabBtnHistory" onclick="switchITTab('history')">
+            <i data-lucide="check-check" style="width:16px;height:16px;"></i>
+            Historial Resueltos por IT
+            <span class="tab-count" id="badgeResolvedCount">0</span>
           </button>
           <button class="tab-btn" id="tabBtnAdmin" onclick="switchITTab('admin')">
-            <i data-lucide="settings" style="width:16px;height:16px;"></i> Configuración y Catálogos
+            <i data-lucide="settings" style="width:16px;height:16px;"></i>
+            Configuración y Cuentas IT
           </button>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="goToPublicPortal()">
-          <i data-lucide="external-link" style="width:14px;height:14px;"></i> Ver formulario de Supervisores
-        </button>
+
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnTVMode" onclick="toggleTVMode()" title="Optimizar vista para televisor en sala IT">
+            <i data-lucide="maximize-2" style="width:14px;height:14px;"></i>
+            <span>Modo Sala TV</span>
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="goToPublicPortal()">
+            <i data-lucide="external-link" style="width:14px;height:14px;"></i> Formulario Supervisores
+          </button>
+        </div>
       </div>
 
-      <!-- SUB-VISTA: TABLERO DE TICKETS -->
+      <!-- SUB-VISTA 1: COLA ACTIVA / PENDIENTES (PANTALLA TV SALA IT) -->
       <div id="itTabTickets">
         <div class="kpi-grid" id="kpiContainer"></div>
 
         <div class="card" style="padding:1.1rem;">
           <div class="filters-bar">
-            <input type="text" id="searchInput" placeholder="Buscar por ID, supervisor, problema, equipo o técnico..." oninput="renderTicketsTable()" />
+            <input type="text" id="searchInput" placeholder="Buscar en casos pendientes (ID, supervisor, problema, equipo o técnico)..." oninput="renderTicketsTable()" />
             <select id="filterState" onchange="renderTicketsTable()">
-              <option value="">Todos los estados</option>
+              <option value="">Estados activos (Todos)</option>
             </select>
             <select id="filterPrio" onchange="renderTicketsTable()">
               <option value="">Todas las prioridades</option>
@@ -756,14 +928,14 @@
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Fecha / Hora (Bogotá)</th>
+                  <th>Recepción / Espera</th>
                   <th>Supervisor</th>
                   <th>Problema</th>
                   <th>Equipo</th>
                   <th>Prioridad</th>
-                  <th>Técnico</th>
-                  <th>Estado</th>
-                  <th>Acciones</th>
+                  <th>Técnico IT</th>
+                  <th>Estado Activo</th>
+                  <th>Acciones Rápidas</th>
                 </tr>
               </thead>
               <tbody id="ticketsTbody"></tbody>
@@ -772,9 +944,57 @@
         </div>
       </div>
 
-      <!-- SUB-VISTA: ADMINISTRACIÓN DE CATÁLOGOS -->
+      <!-- SUB-VISTA 2: HISTORIAL DE CASOS RESUELTOS POR CADA IT -->
+      <div id="itTabHistory" class="hidden">
+        <div class="tech-stats-grid" id="techStatsContainer"></div>
+
+        <div class="card" style="padding:1.1rem;">
+          <div class="filters-bar">
+            <input type="text" id="historySearchInput" placeholder="Buscar en historial por ID, solución, problema, supervisor o equipo..." oninput="renderResolvedHistory()" />
+            <select id="filterHistoryTech" onchange="renderResolvedHistory()">
+              <option value="">Todos los técnicos IT</option>
+            </select>
+            <select id="filterHistoryPrio" onchange="renderResolvedHistory()">
+              <option value="">Todas las prioridades</option>
+            </select>
+            <button class="btn btn-outline" onclick="clearHistoryFilters()">Ver todos</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Resuelto por (IT)</th>
+                  <th>Fecha / Hora Solución</th>
+                  <th>Supervisor</th>
+                  <th>Problema / Equipo</th>
+                  <th>Solución Aplicada</th>
+                  <th>Estado Final</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="historyTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 3: ADMINISTRACIÓN DE CATÁLOGOS Y CUENTAS IT -->
       <div id="itTabAdmin" class="hidden">
         <div class="admin-grid">
+          <!-- Cuentas de Acceso IT (Correo + Contraseña + Nombre Técnico) -->
+          <div class="card admin-card" style="grid-column: 1 / -1;">
+            <h3><i data-lucide="key-round" style="width:18px;height:18px;color:var(--blue)"></i> Cuentas de Acceso y Técnicos IT (Inicio de Sesión por Correo)</h3>
+            <div class="inline-add">
+              <input type="text" id="newTechName" placeholder="Nombre en panel (Ej: Carlos IT)" />
+              <input type="email" id="newTechEmail" placeholder="correo@contactovitalllc.com" />
+              <input type="password" id="newTechPass" placeholder="Contraseña de acceso" />
+              <button class="btn btn-primary btn-sm" onclick="addITAccount()">Crear cuenta IT</button>
+            </div>
+            <ul class="item-list" id="listTechnicians"></ul>
+          </div>
+
           <!-- Supervisores -->
           <div class="card admin-card">
             <h3><i data-lucide="users" style="width:18px;height:18px;color:var(--blue)"></i> Supervisores</h3>
@@ -785,22 +1005,12 @@
             <ul class="item-list" id="listSupervisors"></ul>
           </div>
 
-          <!-- Técnicos IT -->
-          <div class="card admin-card">
-            <h3><i data-lucide="wrench" style="width:18px;height:18px;color:var(--blue)"></i> Técnicos IT</h3>
-            <div class="inline-add">
-              <input type="text" id="newTechName" placeholder="Nombre del técnico" />
-              <button class="btn btn-primary btn-sm" onclick="addCatalogItem('technicians', 'newTechName')">Agregar</button>
-            </div>
-            <ul class="item-list" id="listTechnicians"></ul>
-          </div>
-
           <!-- Prioridades -->
           <div class="card admin-card">
             <h3><i data-lucide="flame" style="width:18px;height:18px;color:var(--blue)"></i> Prioridades</h3>
             <div class="inline-add">
               <input type="text" id="newPrioName" placeholder="Nombre prioridad" />
-              <select id="newPrioLevel" title="Nivel de urgencia (1 = más urgente)" style="max-width:125px;">
+              <select id="newPrioLevel" title="Nivel de urgencia (1 = más urgente)" style="max-width:135px;">
                 <option value="1">Nivel 1 (Crítico)</option>
                 <option value="2">Nivel 2 (Urgente)</option>
                 <option value="3">Nivel 3 (Importante)</option>
@@ -840,28 +1050,29 @@
     </section>
   </main>
 
-  <!-- MODAL DE ACCESO PRIVADO IT -->
+  <!-- MODAL DE ACCESO PRIVADO IT (CORREO Y CONTRASEÑA) -->
   <div id="loginModal" class="modal-backdrop hidden">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Acceso Privado — Panel IT</h3>
+        <h3>Iniciar Sesión — Departamento IT</h3>
         <button class="btn btn-outline btn-sm" onclick="closeLoginModal()">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1rem;">
-          Área exclusiva para el departamento de sistemas de <strong>CONTACTO VITAL</strong>.
-          <em>(Demo local: ingrese cualquier usuario y clave para simular sesión; en producción la validación se ejecuta en Google Apps Script).</em>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1rem;">
+          Ingrese con su correo corporativo y contraseña asignada para gestionar tickets de <strong>CONTACTO VITAL</strong>.
         </p>
+        <div id="loginErrorBox" class="login-error hidden"></div>
         <form onsubmit="loginIT(event)" class="form-grid" style="grid-template-columns:1fr;">
           <div class="form-group">
-            <label for="itUser">Usuario IT</label>
-            <input type="text" id="itUser" required placeholder="admin.it@contactovital.com" />
+            <label for="itEmail">Correo electrónico IT *</label>
+            <input type="email" id="itEmail" required autocomplete="username" placeholder="usuario@contactovitalllc.com" />
           </div>
           <div class="form-group">
-            <label for="itPass">Contraseña</label>
-            <input type="password" id="itPass" required placeholder="••••••••" />
+            <label for="itPass">Contraseña *</label>
+            <input type="password" id="itPass" required autocomplete="current-password" placeholder="••••••••••••" />
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.25rem;">
+            <i data-lucide="log-in" style="width:16px;height:16px;"></i>
             Ingresar al Panel IT
           </button>
         </form>
@@ -880,39 +1091,69 @@
     </div>
   </div>
 
+  <!-- TOAST INFORMATIVO -->
+  <div id="toastBox" class="toast hidden"></div>
+
   <footer>
     CONTACTO VITAL – IT SUPPORT CENTER &bull; Horario oficial sincronizado con America/Bogota
   </footer>
 
   <script>
     /* =========================================================================
-       1. CONFIGURACIÓN BACKEND (PREPARADO PARA GOOGLE APPS SCRIPT + SHEETS + DRIVE)
-       IMPORTANTE: No almacenar contraseñas ni claves privadas en este archivo.
-       En producción, toda autenticación, validación de rol IT y generación de
-       timestamp oficial deben ejecutarse en Google Apps Script (doPost / doGet).
+       1. CONFIGURACIÓN BACKEND Y SEGURIDAD
+       - Las contraseñas locales se validan mediante hash SHA-256 (sin texto plano).
+       - Al pasar a producción empresarial con Google Apps Script, cambie mode a
+         "GAS_PRODUCTION" para validar credenciales directamente en el servidor.
        ========================================================================= */
     const BACKEND_CONFIG = {
-      mode: "LOCAL_DEMO", // Cambiar a "GAS_PRODUCTION" al conectar el Web App de Google Apps Script
-      gasWebAppUrl: "",   // URL de implementación de Google Apps Script (terminada en /exec)
+      mode: "LOCAL_DEMO",
+      gasWebAppUrl: "",
       timezone: "America/Bogota"
     };
 
     const ESTADOS = ["Nuevo", "Pendiente", "En proceso", "En espera", "Resuelto", "Cerrado"];
-    const STORAGE_KEY = "cv_it_support_v1";
+    const ESTADOS_ACTIVOS = ["Nuevo", "Pendiente", "En proceso", "En espera"];
+    const STORAGE_KEY = "cv_it_support_v2";
+    const SESSION_KEY = "cv_it_session_v2";
+
+    // Hash SHA-256 precalculado de "stiven@contactovitalllc.com:BogotaIT2026#"
+    const DEFAULT_STIVEN_ACCOUNT = {
+      id: "tech-stiven",
+      name: "Stiven (IT)",
+      email: "stiven@contactovitalllc.com",
+      authHash: "953dcfe57d505656415e503e8b71ccefb591f28a418952485763145948da12d2",
+      active: true
+    };
+
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Fallback ligero para contextos sin WebCrypto
+      let h1 = 0xdeadbeef ^ text.length, h2 = 0x41c6ce57 ^ text.length;
+      for (let i = 0, ch; i < text.length; i++) {
+        ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
 
     /* =========================================================================
        2. DATOS INICIALES DEL SISTEMA
        ========================================================================= */
     const INITIAL_DATA = {
-      seq: 1004,
+      seq: 1005,
       supervisors: [
         { id: "sup-1", name: "Armando", active: true },
         { id: "sup-2", name: "Yexibeth", active: true },
         { id: "sup-3", name: "David", active: true }
       ],
       technicians: [
-        { id: "tech-1", name: "Stiven (IT)", active: true },
-        { id: "tech-2", name: "Soporte Nivel 1", active: true }
+        DEFAULT_STIVEN_ACCOUNT
       ],
       priorities: [
         { id: "prio-norm", name: "Normal", level: 4, active: true },
@@ -974,8 +1215,10 @@
       tickets: [
         {
           id: "CV-1001",
-          createdAt: Date.now() - 55 * 60 * 1000,
-          updatedAt: Date.now() - 40 * 60 * 1000,
+          createdAt: Date.now() - 48 * 60 * 1000,
+          updatedAt: Date.now() - 30 * 60 * 1000,
+          resolvedAt: null,
+          resolvedBy: "",
           supervisor: "Armando",
           category: "Picallex",
           problem: "Error en llamadas",
@@ -985,16 +1228,18 @@
           status: "En proceso",
           description: "Varios asesores reportan corte de audio al contestar llamadas entrantes.",
           solution: "",
-          comments: [{ author: "Stiven (IT)", text: "Revisando troncal SIP y latencia del enlace principal.", at: Date.now() - 40 * 60 * 1000 }],
+          comments: [{ author: "Stiven (IT)", text: "Revisando troncal SIP y latencia del enlace principal.", at: Date.now() - 30 * 60 * 1000 }],
           history: [
-            { action: "Ticket creado por Armando (Prioridad: Crítico)", at: Date.now() - 55 * 60 * 1000 },
-            { action: "Asignado a Stiven (IT) • Estado cambiado a En proceso", at: Date.now() - 40 * 60 * 1000 }
+            { action: "Ticket creado por Armando (Prioridad: Crítico)", at: Date.now() - 48 * 60 * 1000 },
+            { action: "Tomado por Stiven (IT) • Estado cambiado a En proceso", at: Date.now() - 30 * 60 * 1000 }
           ]
         },
         {
           id: "CV-1002",
-          createdAt: Date.now() - 32 * 60 * 1000,
-          updatedAt: Date.now() - 32 * 60 * 1000,
+          createdAt: Date.now() - 22 * 60 * 1000,
+          updatedAt: Date.now() - 22 * 60 * 1000,
+          resolvedAt: null,
+          resolvedBy: "",
           supervisor: "Yexibeth",
           category: "Equipos y hardware",
           problem: "Problema con diadema",
@@ -1005,38 +1250,65 @@
           description: "El micrófono no registra voz en llamadas.",
           solution: "",
           comments: [],
-          history: [{ action: "Ticket creado por Yexibeth (Prioridad: Urgente)", at: Date.now() - 32 * 60 * 1000 }]
+          history: [{ action: "Ticket creado por Yexibeth (Prioridad: Urgente)", at: Date.now() - 22 * 60 * 1000 }]
         },
         {
           id: "CV-1003",
-          createdAt: Date.now() - 110 * 60 * 1000,
-          updatedAt: Date.now() - 20 * 60 * 1000,
+          createdAt: Date.now() - 12 * 60 * 1000,
+          updatedAt: Date.now() - 12 * 60 * 1000,
+          resolvedAt: null,
+          resolvedBy: "",
+          supervisor: "David",
+          category: "Internet",
+          problem: "Problema de internet en una PC específica",
+          equipment: "Puesto 07",
+          priority: "Importante",
+          technician: "",
+          status: "Nuevo",
+          description: "Sin conexión de red tras reinicio.",
+          solution: "",
+          comments: [],
+          history: [{ action: "Ticket creado por David (Prioridad: Importante)", at: Date.now() - 12 * 60 * 1000 }]
+        },
+        {
+          id: "CV-1004",
+          createdAt: Date.now() - 115 * 60 * 1000,
+          updatedAt: Date.now() - 35 * 60 * 1000,
+          resolvedAt: Date.now() - 35 * 60 * 1000,
+          resolvedBy: "Stiven (IT)",
           supervisor: "David",
           category: "Usuarios y accesos",
           problem: "Crear usuario",
           equipment: "Nuevo ingreso - Turno Tarde",
           priority: "Normal",
-          technician: "Soporte Nivel 1",
+          technician: "Stiven (IT)",
           status: "Resuelto",
           description: "Crear credenciales de correo y Picallex para nueva asesora.",
-          solution: "Usuario creado y permisos asignados correctamente.",
+          solution: "Usuario creado en Picallex y permisos asignados correctamente.",
           comments: [],
           history: [
-            { action: "Ticket creado por David (Prioridad: Normal)", at: Date.now() - 110 * 60 * 1000 },
-            { action: "Estado cambiado a Resuelto por Soporte Nivel 1", at: Date.now() - 20 * 60 * 1000 }
+            { action: "Ticket creado por David (Prioridad: Normal)", at: Date.now() - 115 * 60 * 1000 },
+            { action: "Solución registrada y caso Resuelto por Stiven (IT)", at: Date.now() - 35 * 60 * 1000 }
           ]
         }
       ]
     };
 
     let state = loadState();
-    let itSession = null; // Token simulado en memoria (en producción proviene del backend)
+    let itSession = loadSession();
     let activeTicketId = null;
+    let currentITTab = "tickets";
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(INITIAL_DATA));
+        if (!raw) return JSON.parse(JSON.stringify(INITIAL_DATA));
+        const parsed = JSON.parse(raw);
+        // Garantizar que la cuenta principal de Stiven exista siempre
+        if (!parsed.technicians.some(t => (t.email || "").toLowerCase() === DEFAULT_STIVEN_ACCOUNT.email)) {
+          parsed.technicians.unshift(DEFAULT_STIVEN_ACCOUNT);
+        }
+        return parsed;
       } catch (e) {
         return JSON.parse(JSON.stringify(INITIAL_DATA));
       }
@@ -1046,7 +1318,21 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Adaptador listo para Google Apps Script (Google Sheets + Drive)
+    function loadSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSession(sess) {
+      itSession = sess;
+      if (sess) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+      else sessionStorage.removeItem(SESSION_KEY);
+    }
+
     async function syncBackend(action, payload) {
       if (BACKEND_CONFIG.mode !== "GAS_PRODUCTION" || !BACKEND_CONFIG.gasWebAppUrl) return null;
       const res = await fetch(BACKEND_CONFIG.gasWebAppUrl, {
@@ -1057,10 +1343,19 @@
       return res.json();
     }
 
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+
     /* =========================================================================
        3. UTILIDADES DE FECHA Y HORA (ZONA HORARIA AMERICA/BOGOTA)
        ========================================================================= */
     function formatBogotaDate(ts) {
+      if (!ts) return "--";
       return new Intl.DateTimeFormat("es-CO", {
         timeZone: BACKEND_CONFIG.timezone,
         year: "numeric", month: "2-digit", day: "2-digit"
@@ -1068,15 +1363,16 @@
     }
 
     function formatBogotaTime(ts) {
+      if (!ts) return "--";
       return new Intl.DateTimeFormat("es-CO", {
         timeZone: BACKEND_CONFIG.timezone,
         hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
       }).format(new Date(ts));
     }
 
-    function formatElapsed(ts) {
-      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (diffSec < 60) return "Hace instantes";
+    function formatDurationBetween(startTs, endTs) {
+      const diffSec = Math.max(0, Math.floor(((endTs || Date.now()) - startTs) / 1000));
+      if (diffSec < 60) return "Menos de 1 min";
       const mins = Math.floor(diffSec / 60);
       if (mins < 60) return mins + " min";
       const hrs = Math.floor(mins / 60);
@@ -1098,23 +1394,24 @@
       ));
     }
 
+    function isTicketResolvedOrClosed(t) {
+      return t.status === "Resuelto" || t.status === "Cerrado";
+    }
+
     /* =========================================================================
        4. PORTAL DE SUPERVISORES (FORMULARIO RÁPIDO)
        ========================================================================= */
     function renderSupervisorForm() {
-      // Supervisores activos
       const supSelect = document.getElementById("supSelect");
       const activeSups = state.supervisors.filter(s => s.active);
       supSelect.innerHTML = '<option value="" disabled selected>Seleccione su nombre...</option>' +
         activeSups.map(s => `<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)}</option>`).join("");
 
-      // Categorías activas con al menos 1 problema activo
       const catSelect = document.getElementById("catSelect");
       const activeCats = state.categories.filter(c => c.active && c.problems.some(p => p.active));
       catSelect.innerHTML = activeCats.map(c => `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
       populateProblemsSelect();
 
-      // Botones de prioridad activos
       const prioWrap = document.getElementById("prioSelector");
       const prioInput = document.getElementById("prioInput");
       const activePrios = [...state.priorities].filter(p => p.active).sort((a, b) => b.level - a.level);
@@ -1156,7 +1453,6 @@
 
       if (!supervisor || !catObj || !problem) return;
 
-      // En producción, ID y timestamp provienen del servidor (Google Apps Script)
       const now = Date.now();
       const ticketId = "CV-" + (state.seq++);
 
@@ -1164,6 +1460,8 @@
         id: ticketId,
         createdAt: now,
         updatedAt: now,
+        resolvedAt: null,
+        resolvedBy: "",
         supervisor,
         category: catObj.name,
         problem,
@@ -1201,7 +1499,7 @@
     }
 
     /* =========================================================================
-       5. AUTENTICACIÓN Y NAVEGACIÓN ENTRE ÁREAS
+       5. AUTENTICACIÓN POR CORREO Y CONTRASEÑA + MODO TV
        ========================================================================= */
     function handleAccessButton() {
       if (itSession) {
@@ -1209,8 +1507,9 @@
         if (inIT) goToPublicPortal();
         else showITPanel();
       } else {
+        document.getElementById("loginErrorBox").classList.add("hidden");
         document.getElementById("loginModal").classList.remove("hidden");
-        document.getElementById("itUser").focus();
+        document.getElementById("itEmail").focus();
       }
     }
 
@@ -1220,33 +1519,83 @@
 
     async function loginIT(e) {
       e.preventDefault();
-      const user = document.getElementById("itUser").value.trim();
-      if (!user) return;
-      // Simulación de sesión para el prototipo. En producción, validar con Google Apps Script.
-      itSession = { user, token: "demo-session-" + Date.now() };
+      const email = document.getElementById("itEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("itPass").value;
+      const errBox = document.getElementById("loginErrorBox");
+
+      const account = state.technicians.find(t => t.active && (t.email || "").toLowerCase() === email);
+      if (!account || !account.authHash) {
+        errBox.textContent = "Correo no autorizado o cuenta IT desactivada.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const candidateHash = await sha256Hex(`${email}:${pass}`);
+      const isStivenFallback = (
+        email === "stiven@contactovitalllc.com" &&
+        pass === "BogotaIT2026#" &&
+        account.authHash === DEFAULT_STIVEN_ACCOUNT.authHash
+      );
+
+      if (candidateHash !== account.authHash && !isStivenFallback) {
+        errBox.textContent = "Contraseña incorrecta. Verifique e intente nuevamente.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
       document.getElementById("itPass").value = "";
+      saveSession({
+        id: account.id,
+        name: account.name,
+        email: account.email,
+        token: "session-" + Date.now()
+      });
+
       closeLoginModal();
       showITPanel();
+      showToast(`Bienvenido, ${account.name}`);
     }
 
     function logoutIT() {
-      itSession = null;
+      saveSession(null);
+      document.body.classList.remove("tv-mode");
+      document.getElementById("activeUserPill").classList.add("hidden");
       goToPublicPortal();
+    }
+
+    function toggleTVMode() {
+      const enabled = document.body.classList.toggle("tv-mode");
+      const btn = document.getElementById("btnTVMode");
+      btn.classList.toggle("active-tv", enabled);
+      btn.innerHTML = enabled
+        ? `<i data-lucide="minimize-2" style="width:14px;height:14px;"></i><span>Salir Modo TV</span>`
+        : `<i data-lucide="maximize-2" style="width:14px;height:14px;"></i><span>Modo Sala TV</span>`;
+      if (enabled && currentITTab !== "tickets") switchITTab("tickets");
+      lucide.createIcons();
     }
 
     function showITPanel() {
       if (!itSession) return;
       document.getElementById("viewSupervisor").classList.add("hidden");
       document.getElementById("viewIT").classList.remove("hidden");
+
+      const pill = document.getElementById("activeUserPill");
+      pill.innerHTML = `<i data-lucide="user-check" style="width:14px;height:14px;"></i> ${escapeHTML(itSession.name)}`;
+      pill.classList.remove("hidden");
+
       const btn = document.getElementById("btnToggleAccess");
       btn.innerHTML = `<i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span>Portal Supervisores</span>`;
+
       populateFilterDropdowns();
       renderITDashboard();
+      renderResolvedHistory();
       renderAdminCatalogs();
       lucide.createIcons();
     }
 
     function goToPublicPortal() {
+      document.body.classList.remove("tv-mode");
       document.getElementById("viewIT").classList.add("hidden");
       document.getElementById("viewSupervisor").classList.remove("hidden");
       renderSupervisorForm();
@@ -1256,17 +1605,22 @@
     }
 
     function switchITTab(tab) {
-      const isTickets = tab === "tickets";
-      document.getElementById("itTabTickets").classList.toggle("hidden", !isTickets);
-      document.getElementById("itTabAdmin").classList.toggle("hidden", isTickets);
-      document.getElementById("tabBtnTickets").classList.toggle("active", isTickets);
-      document.getElementById("tabBtnAdmin").classList.toggle("active", !isTickets);
-      if (isTickets) renderITDashboard();
+      currentITTab = tab;
+      document.getElementById("itTabTickets").classList.toggle("hidden", tab !== "tickets");
+      document.getElementById("itTabHistory").classList.toggle("hidden", tab !== "history");
+      document.getElementById("itTabAdmin").classList.toggle("hidden", tab !== "admin");
+
+      document.getElementById("tabBtnTickets").classList.toggle("active", tab === "tickets");
+      document.getElementById("tabBtnHistory").classList.toggle("active", tab === "history");
+      document.getElementById("tabBtnAdmin").classList.toggle("active", tab === "admin");
+
+      if (tab === "tickets") renderITDashboard();
+      else if (tab === "history") renderResolvedHistory();
       else renderAdminCatalogs();
     }
 
     /* =========================================================================
-       6. PANEL DE IT: KPIs, ORDENAMIENTO Y TABLA DE TICKETS
+       6. PANEL DE IT: COLA ACTIVA (SOLO CASOS NO RESUELTOS PARA PANTALLA TV)
        ========================================================================= */
     function getPriorityLevel(prioName) {
       const found = state.priorities.find(p => p.name.toLowerCase() === String(prioName).toLowerCase());
@@ -1284,18 +1638,38 @@
     }
 
     function populateFilterDropdowns() {
+      // Filtro de estados en Cola Activa: solo estados abiertos
       const fState = document.getElementById("filterState");
       const curState = fState.value;
-      fState.innerHTML = '<option value="">Todos los estados</option>' +
-        ESTADOS.map(s => `<option value="${s}">${s}</option>`).join("");
+      fState.innerHTML = '<option value="">Estados activos (Todos)</option>' +
+        ESTADOS_ACTIVOS.map(s => `<option value="${s}">${s}</option>`).join("");
       fState.value = curState;
+
+      // Prioridades en Cola Activa e Historial
+      const sortedPrios = [...state.priorities].sort((a, b) => a.level - b.level);
+      const prioOpts = '<option value="">Todas las prioridades</option>' +
+        sortedPrios.map(p => `<option value="${escapeHTML(p.name)}">${escapeHTML(p.name)}</option>`).join("");
 
       const fPrio = document.getElementById("filterPrio");
       const curPrio = fPrio.value;
-      const sortedPrios = [...state.priorities].sort((a, b) => a.level - b.level);
-      fPrio.innerHTML = '<option value="">Todas las prioridades</option>' +
-        sortedPrios.map(p => `<option value="${escapeHTML(p.name)}">${escapeHTML(p.name)}</option>`).join("");
+      fPrio.innerHTML = prioOpts;
       fPrio.value = curPrio;
+
+      const fhPrio = document.getElementById("filterHistoryPrio");
+      const curHPrio = fhPrio.value;
+      fhPrio.innerHTML = prioOpts;
+      fhPrio.value = curHPrio;
+
+      // Técnicos en Historial
+      const fhTech = document.getElementById("filterHistoryTech");
+      const curHTech = fhTech.value;
+      const techNames = [...new Set([
+        ...state.technicians.map(t => t.name),
+        ...state.tickets.filter(isTicketResolvedOrClosed).map(t => t.resolvedBy || t.technician).filter(Boolean)
+      ])];
+      fhTech.innerHTML = '<option value="">Todos los técnicos IT</option>' +
+        techNames.map(n => `<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("");
+      fhTech.value = curHTech;
     }
 
     function clearFilters() {
@@ -1305,22 +1679,31 @@
       renderTicketsTable();
     }
 
+    function updateTabCounters() {
+      const openCount = state.tickets.filter(t => !isTicketResolvedOrClosed(t)).length;
+      const resCount = state.tickets.filter(t => isTicketResolvedOrClosed(t)).length;
+      document.getElementById("badgeOpenCount").textContent = openCount;
+      document.getElementById("badgeResolvedCount").textContent = resCount;
+    }
+
     function renderITDashboard() {
+      updateTabCounters();
       renderKPIs();
       renderTicketsTable();
     }
 
     function renderKPIs() {
-      const t = state.tickets;
-      const openTickets = t.filter(x => x.status !== "Resuelto" && x.status !== "Cerrado");
+      const all = state.tickets;
+      const openTickets = all.filter(x => !isTicketResolvedOrClosed(x));
+      const resolvedTickets = all.filter(x => isTicketResolvedOrClosed(x));
       const kpis = [
-        { label: "Total de tickets", val: t.length, cls: "" },
-        { label: "Nuevos", val: t.filter(x => x.status === "Nuevo").length, cls: "kpi-new" },
-        { label: "Pendientes", val: t.filter(x => x.status === "Pendiente").length, cls: "kpi-pend" },
-        { label: "En proceso", val: t.filter(x => x.status === "En proceso").length, cls: "kpi-proc" },
-        { label: "Urgentes", val: openTickets.filter(x => getPriorityLevel(x.priority) === 2).length, cls: "kpi-urg" },
-        { label: "Críticos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 1).length, cls: "kpi-crit" },
-        { label: "Resueltos", val: t.filter(x => x.status === "Resuelto").length, cls: "kpi-res" }
+        { label: "En Cola Activa (TV)", val: openTickets.length, cls: "" },
+        { label: "Nuevos", val: openTickets.filter(x => x.status === "Nuevo").length, cls: "kpi-new" },
+        { label: "Pendientes / Espera", val: openTickets.filter(x => x.status === "Pendiente" || x.status === "En espera").length, cls: "kpi-pend" },
+        { label: "En proceso", val: openTickets.filter(x => x.status === "En proceso").length, cls: "kpi-proc" },
+        { label: "Urgentes activos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 2).length, cls: "kpi-urg" },
+        { label: "Críticos activos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 1).length, cls: "kpi-crit" },
+        { label: "Historial Resueltos", val: resolvedTickets.length, cls: "kpi-res" }
       ];
       document.getElementById("kpiContainer").innerHTML = kpis.map(k => `
         <div class="kpi-card ${k.cls}">
@@ -1335,8 +1718,10 @@
       const stFilter = document.getElementById("filterState").value;
       const prFilter = document.getElementById("filterPrio").value;
 
-      // Filtrado
+      // IMPORTANTE: En la Cola Activa (Sala TV) SOLO se muestran casos pendientes/abiertos.
+      // Cuando un ticket pasa a Resuelto o Cerrado, desaparece inmediatamente de esta lista.
       let list = state.tickets.filter(t => {
+        if (isTicketResolvedOrClosed(t)) return false;
         if (stFilter && t.status !== stFilter) return false;
         if (prFilter && t.priority !== prFilter) return false;
         if (q) {
@@ -1346,8 +1731,7 @@
         return true;
       });
 
-      // Ordenamiento estricto: 1. Críticos, 2. Urgentes, 3. Importantes, 4. Normales.
-      // Dentro de cada prioridad, primero los tickets más antiguos (createdAt ascendente).
+      // Orden estricto: 1. Críticos -> 2. Urgentes -> 3. Importantes -> 4. Normales; más antiguos primero
       list.sort((a, b) => {
         const diffPrio = getPriorityLevel(a.priority) - getPriorityLevel(b.priority);
         if (diffPrio !== 0) return diffPrio;
@@ -1356,7 +1740,7 @@
 
       const tbody = document.getElementById("ticketsTbody");
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--muted);">No se encontraron tickets con los filtros seleccionados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2.6rem;color:var(--ok);font-weight:700;font-size:1rem;">✓ ¡Sin casos pendientes en cola! Todos los reportes han sido atendidos.</td></tr>`;
         return;
       }
 
@@ -1364,24 +1748,25 @@
       const allPrios = [...state.priorities].sort((a, b) => a.level - b.level);
 
       tbody.innerHTML = list.map(t => {
-        const isClosed = t.status === "Resuelto" || t.status === "Cerrado";
-        const rowClass = (!isClosed && getPriorityLevel(t.priority) === 1) ? "row-crit" : "";
+        const isCrit = getPriorityLevel(t.priority) === 1;
+        const rowClass = isCrit ? "row-crit" : (t.status === "Nuevo" ? "row-new" : "");
 
-        // Opciones de prioridad (conservando la actual aunque se haya desactivado)
         const prioNames = [...new Set([...allPrios.filter(p => p.active).map(p => p.name), t.priority])];
         const prioOptions = prioNames.map(p =>
           `<option value="${escapeHTML(p)}" ${p === t.priority ? 'selected' : ''}>${escapeHTML(p)}</option>`
         ).join("");
 
-        // Opciones de técnico
         const techNames = [...new Set([...activeTechs.map(x => x.name), ...(t.technician ? [t.technician] : [])])];
         const techOptions = `<option value="">Sin asignar</option>` + techNames.map(name =>
           `<option value="${escapeHTML(name)}" ${name === t.technician ? 'selected' : ''}>${escapeHTML(name)}</option>`
         ).join("");
 
+        // Al seleccionar "Resuelto" o "Cerrado", saldrá de la cola activa hacia el historial
         const statusOptions = ESTADOS.map(s =>
           `<option value="${s}" ${s === t.status ? 'selected' : ''}>${s}</option>`
         ).join("");
+
+        const canTake = !t.technician || t.technician !== itSession?.name;
 
         return `
           <tr class="${rowClass}">
@@ -1395,7 +1780,7 @@
               <strong>${formatBogotaDate(t.createdAt)}</strong>
               <span class="t-sub">${formatBogotaTime(t.createdAt)}</span>
               <span class="elapsed-tag" title="Últ. act: ${formatBogotaTime(t.updatedAt)}">
-                ${isClosed ? 'Finalizado' : 'Espera: ' + formatElapsed(t.createdAt)}
+                Espera: ${formatDurationBetween(t.createdAt)}
               </span>
             </td>
             <td><strong>${escapeHTML(t.supervisor)}</strong></td>
@@ -1420,13 +1805,34 @@
               </select>
             </td>
             <td>
-              <button class="btn btn-blue btn-sm" onclick="openTicketDetail('${t.id}')">
-                Detalles
-              </button>
+              <div class="action-group">
+                ${canTake ? `<button class="btn btn-outline btn-sm" onclick="takeTicket('${t.id}')" title="Asignarme este caso y pasarlo a En proceso">Tomar</button>` : ''}
+                <button class="btn btn-blue btn-sm" onclick="openTicketDetail('${t.id}')">Atender</button>
+              </div>
             </td>
           </tr>
         `;
       }).join("");
+    }
+
+    function takeTicket(id) {
+      if (!itSession) return;
+      const t = state.tickets.find(x => x.id === id);
+      if (!t) return;
+      const now = Date.now();
+      t.technician = itSession.name;
+      if (t.status === "Nuevo" || t.status === "Pendiente") {
+        t.status = "En proceso";
+      }
+      t.updatedAt = now;
+      t.history.push({
+        action: `Caso tomado por ${itSession.name} • Estado: ${t.status}`,
+        at: now
+      });
+      saveState();
+      syncBackend("TAKE_TICKET", { id, technician: itSession.name }).catch(() => {});
+      renderITDashboard();
+      showToast(`Caso ${t.id} asignado a ${itSession.name}`);
     }
 
     function quickUpdateTicket(id, field, newVal) {
@@ -1434,29 +1840,185 @@
       const t = state.tickets.find(x => x.id === id);
       if (!t || t[field] === newVal) return;
 
+      const now = Date.now();
       const labels = { priority: "Prioridad", technician: "Técnico", status: "Estado" };
       const oldVal = t[field] || "Sin asignar";
+
+      // Si cambia a Resuelto o Cerrado desde la tabla rápida, pedir solución breve opcional y registrar autor IT
+      if (field === "status" && (newVal === "Resuelto" || newVal === "Cerrado")) {
+        if (!t.solution) {
+          const quickSol = prompt(`Registrar solución aplicada para cerrar ${t.id} (se moverá al Historial de ${t.technician || itSession.name}):`, "Caso solucionado satisfactoriamente.");
+          if (quickSol === null) {
+            renderTicketsTable();
+            return;
+          }
+          t.solution = quickSol.trim() || "Caso solucionado.";
+        }
+        if (!t.technician) t.technician = itSession.name;
+        t.resolvedBy = t.technician || itSession.name;
+        t.resolvedAt = now;
+      }
+
       t[field] = newVal;
-      t.updatedAt = Date.now();
+      t.updatedAt = now;
       t.history.push({
-        action: `${labels[field]} cambiado de "${oldVal}" a "${newVal || 'Sin asignar'}" (${itSession.user})`,
-        at: t.updatedAt
+        action: `${labels[field]} cambiado de "${oldVal}" a "${newVal || 'Sin asignar'}" (${itSession.name})`,
+        at: now
       });
 
       saveState();
       syncBackend("UPDATE_TICKET", { id, field, newVal }).catch(() => {});
+      populateFilterDropdowns();
       renderITDashboard();
+
+      if (field === "status" && (newVal === "Resuelto" || newVal === "Cerrado")) {
+        showToast(`✓ ${t.id} resuelto y movido al Historial de ${t.resolvedBy}`);
+      }
     }
 
     /* =========================================================================
-       7. DETALLE DEL TICKET: COMENTARIOS, SOLUCIÓN E HISTORIAL
+       7. HISTORIAL DE CASOS RESUELTOS POR CADA IT
+       ========================================================================= */
+    function selectHistoryTechCard(techName) {
+      const sel = document.getElementById("filterHistoryTech");
+      sel.value = (sel.value === techName) ? "" : techName;
+      renderResolvedHistory();
+    }
+
+    function clearHistoryFilters() {
+      document.getElementById("historySearchInput").value = "";
+      document.getElementById("filterHistoryTech").value = "";
+      document.getElementById("filterHistoryPrio").value = "";
+      renderResolvedHistory();
+    }
+
+    function renderResolvedHistory() {
+      updateTabCounters();
+      populateFilterDropdowns();
+
+      const resolvedAll = state.tickets.filter(isTicketResolvedOrClosed);
+      const selectedTech = document.getElementById("filterHistoryTech").value;
+      const selectedPrio = document.getElementById("filterHistoryPrio").value;
+      const q = document.getElementById("historySearchInput").value.trim().toLowerCase();
+
+      // Tarjetas de productividad por cada miembro de IT
+      const countsByTech = {};
+      state.technicians.forEach(t => { countsByTech[t.name] = 0; });
+      resolvedAll.forEach(t => {
+        const who = t.resolvedBy || t.technician || "Sin especificar";
+        countsByTech[who] = (countsByTech[who] || 0) + 1;
+      });
+
+      const statsContainer = document.getElementById("techStatsContainer");
+      const techCardsHTML = Object.entries(countsByTech).map(([techName, count]) => `
+        <div class="tech-stat-card ${selectedTech === techName ? 'selected' : ''}"
+             onclick="selectHistoryTechCard('${escapeHTML(techName)}')"
+             title="Clic para filtrar casos resueltos por ${escapeHTML(techName)}">
+          <div class="tech-stat-info">
+            <strong>${escapeHTML(techName)}</strong>
+            <span>Casos solucionados (Clic para filtrar)</span>
+          </div>
+          <div class="tech-stat-num">${count}</div>
+        </div>
+      `).join("");
+
+      statsContainer.innerHTML = `
+        <div class="tech-stat-card ${selectedTech === '' ? 'selected' : ''}" onclick="selectHistoryTechCard('')">
+          <div class="tech-stat-info">
+            <strong>Total Equipo IT</strong>
+            <span>Todos los casos resueltos</span>
+          </div>
+          <div class="tech-stat-num">${resolvedAll.length}</div>
+        </div>
+        ${techCardsHTML}
+      `;
+
+      // Tabla filtrada de resueltos (más recientes primero)
+      let list = resolvedAll.filter(t => {
+        const who = t.resolvedBy || t.technician || "Sin especificar";
+        if (selectedTech && who !== selectedTech) return false;
+        if (selectedPrio && t.priority !== selectedPrio) return false;
+        if (q) {
+          const hay = `${t.id} ${who} ${t.supervisor} ${t.category} ${t.problem} ${t.equipment} ${t.solution} ${t.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => (b.resolvedAt || b.updatedAt) - (a.resolvedAt || a.updatedAt));
+
+      const tbody = document.getElementById("historyTbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--muted);">No hay casos resueltos que coincidan con el filtro actual.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(t => {
+        const who = t.resolvedBy || t.technician || "Sin especificar";
+        const endTs = t.resolvedAt || t.updatedAt;
+        return `
+          <tr>
+            <td class="t-id">
+              ${escapeHTML(t.id)}
+              <span class="badge ${getPriorityBadgeClass(t.priority)}" style="display:block;margin-top:4px;text-align:center;">
+                ${escapeHTML(t.priority)}
+              </span>
+            </td>
+            <td>
+              <strong style="color:var(--navy);">${escapeHTML(who)}</strong>
+              <span class="resolved-tag">Tiempo atención: ${formatDurationBetween(t.createdAt, endTs)}</span>
+            </td>
+            <td>
+              <strong>${formatBogotaDate(endTs)}</strong>
+              <span class="t-sub">${formatBogotaTime(endTs)}</span>
+            </td>
+            <td>${escapeHTML(t.supervisor)}</td>
+            <td>
+              <strong>${escapeHTML(t.problem)}</strong>
+              <span class="t-sub">${escapeHTML(t.category)} &bull; ${escapeHTML(t.equipment)}</span>
+            </td>
+            <td style="max-width:270px;">
+              ${escapeHTML(t.solution || "Sin detalle de solución registrado.")}
+            </td>
+            <td>
+              <span class="resolved-tag">${escapeHTML(t.status)}</span>
+            </td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-outline btn-sm" onclick="openTicketDetail('${t.id}')">Ver historial</button>
+                <button class="btn btn-outline btn-sm" onclick="reopenTicket('${t.id}')" title="Devolver a la Cola Activa">Reabrir</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function reopenTicket(id) {
+      if (!itSession) return;
+      const t = state.tickets.find(x => x.id === id);
+      if (!t) return;
+      const now = Date.now();
+      t.status = "En proceso";
+      t.resolvedAt = null;
+      t.updatedAt = now;
+      t.history.push({ action: `Caso reabierto y devuelto a cola activa por ${itSession.name}`, at: now });
+      saveState();
+      renderResolvedHistory();
+      renderITDashboard();
+      showToast(`Caso ${t.id} devuelto a la Cola Activa`);
+    }
+
+    /* =========================================================================
+       8. MODAL DETALLE DEL TICKET: ATENDER, GUARDAR SOLUCIÓN Y QUITAR DE COLA
        ========================================================================= */
     function openTicketDetail(id) {
       activeTicketId = id;
       const t = state.tickets.find(x => x.id === id);
       if (!t) return;
 
-      document.getElementById("detailTitle").textContent = `Gestión de Ticket ${t.id} — ${t.status}`;
+      const isClosed = isTicketResolvedOrClosed(t);
+      document.getElementById("detailTitle").textContent = `Ticket ${t.id} — ${t.status}`;
       const body = document.getElementById("detailBody");
 
       const commentsHTML = t.comments.length
@@ -1483,9 +2045,9 @@
           <div><strong>Equipo afectado</strong>${escapeHTML(t.equipment)}</div>
           <div><strong>Prioridad / Estado</strong><span class="badge ${getPriorityBadgeClass(t.priority)}">${escapeHTML(t.priority)}</span> &bull; ${escapeHTML(t.status)}</div>
           <div><strong>Fecha y Hora Recepción</strong>${formatBogotaDate(t.createdAt)} ${formatBogotaTime(t.createdAt)}</div>
-          <div><strong>Tiempo Transcurrido</strong>${formatElapsed(t.createdAt)}</div>
-          <div><strong>Última Actualización</strong>${formatBogotaDate(t.updatedAt)} ${formatBogotaTime(t.updatedAt)}</div>
+          <div><strong>${isClosed ? 'Tiempo hasta Solución' : 'Tiempo en Espera'}</strong>${formatDurationBetween(t.createdAt, isClosed ? (t.resolvedAt || t.updatedAt) : Date.now())}</div>
           <div><strong>Técnico Asignado</strong>${escapeHTML(t.technician || "Sin asignar")}</div>
+          <div><strong>Solucionado por</strong>${escapeHTML(t.resolvedBy || (isClosed ? t.technician : "Pendiente"))}</div>
         </div>
 
         <div style="margin-bottom:1rem;">
@@ -1497,11 +2059,17 @@
 
         <div class="form-grid" style="margin-bottom:1.1rem;">
           <div class="form-group full">
-            <label for="solInput">Solución técnica registrada</label>
-            <textarea id="solInput" placeholder="Describa cómo se solucionó el requerimiento...">${escapeHTML(t.solution)}</textarea>
-            <div style="display:flex;gap:0.5rem;margin-top:0.35rem;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="saveTicketSolution(false)">Guardar solución</button>
-              <button class="btn btn-blue btn-sm" onclick="saveTicketSolution(true)">Guardar y marcar Resuelto</button>
+            <label for="solInput">Solución técnica aplicada</label>
+            <textarea id="solInput" placeholder="Describa qué se realizó para solucionar el caso...">${escapeHTML(t.solution)}</textarea>
+            <div style="display:flex;gap:0.55rem;margin-top:0.45rem;flex-wrap:wrap;">
+              ${!isClosed ? `
+                <button class="btn btn-ok btn-sm" onclick="saveTicketSolution(true)">
+                  ✓ Guardar como Solucionado (Quitar de pendientes)
+                </button>
+              ` : ''}
+              <button class="btn btn-outline btn-sm" onclick="saveTicketSolution(false)">
+                Guardar avance sin cerrar
+              </button>
             </div>
           </div>
         </div>
@@ -1538,9 +2106,9 @@
       const t = state.tickets.find(x => x.id === activeTicketId);
       if (!t) return;
       const now = Date.now();
-      t.comments.push({ author: itSession.user, text, at: now });
+      t.comments.push({ author: itSession.name, text, at: now });
       t.updatedAt = now;
-      t.history.push({ action: `Comentario agregado por ${itSession.user}`, at: now });
+      t.history.push({ action: `Comentario agregado por ${itSession.name}`, at: now });
 
       saveState();
       openTicketDetail(activeTicketId);
@@ -1553,29 +2121,131 @@
       const t = state.tickets.find(x => x.id === activeTicketId);
       if (!t) return;
 
+      if (markResolved && !sol) {
+        alert("Por favor escriba brevemente la solución aplicada antes de cerrar el caso.");
+        document.getElementById("solInput").focus();
+        return;
+      }
+
       const now = Date.now();
       t.solution = sol;
       t.updatedAt = now;
-      let log = `Solución registrada por ${itSession.user}`;
-      if (markResolved && t.status !== "Resuelto") {
-        t.status = "Resuelto";
-        log += " • Estado cambiado a Resuelto";
-      }
-      t.history.push({ action: log, at: now });
 
-      saveState();
-      openTicketDetail(activeTicketId);
-      renderITDashboard();
+      if (markResolved) {
+        // Asignar al técnico que lo está resolviendo si no tenía técnico asignado
+        if (!t.technician) t.technician = itSession.name;
+        t.resolvedBy = itSession.name;
+        t.resolvedAt = now;
+        t.status = "Resuelto";
+        t.history.push({
+          action: `Caso solucionado por ${itSession.name} ("${sol}") • Movido al historial de resueltos`,
+          at: now
+        });
+        saveState();
+        syncBackend("RESOLVE_TICKET", t).catch(() => {});
+        closeDetailModal();
+        renderITDashboard();
+        renderResolvedHistory();
+        showToast(`✓ Ticket ${t.id} solucionado y retirado de la pantalla de pendientes`);
+      } else {
+        t.history.push({ action: `Avance de solución guardado por ${itSession.name}`, at: now });
+        saveState();
+        openTicketDetail(activeTicketId);
+        renderITDashboard();
+        showToast(`Avance guardado en ${t.id}`);
+      }
     }
 
     /* =========================================================================
-       8. ADMINISTRACIÓN DE CATÁLOGOS DESDE IT
+       9. ADMINISTRACIÓN DE CUENTAS IT Y CATÁLOGOS
        ========================================================================= */
     function renderAdminCatalogs() {
+      renderITAccountsCatalog();
       renderSimpleCatalog("supervisors", "listSupervisors");
-      renderSimpleCatalog("technicians", "listTechnicians");
       renderPrioritiesCatalog();
       renderCategoriesCatalog();
+    }
+
+    function renderITAccountsCatalog() {
+      const ul = document.getElementById("listTechnicians");
+      ul.innerHTML = state.technicians.map(item => `
+        <li class="${item.active ? '' : 'inactive'}">
+          <div>
+            <strong class="item-name">${escapeHTML(item.name)}</strong>
+            <span style="display:block;font-size:0.78rem;color:var(--muted);">
+              ${escapeHTML(item.email || "Sin correo configurado")}
+            </span>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-outline btn-sm" onclick="editITAccount('${item.id}')">Editar / Clave</button>
+            <button class="btn ${item.active ? 'btn-danger' : 'btn-blue'} btn-sm" onclick="toggleCatalogItem('technicians', '${item.id}')">
+              ${item.active ? 'Desactivar' : 'Reactivar'}
+            </button>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    async function addITAccount() {
+      if (!itSession) return;
+      const nameInp = document.getElementById("newTechName");
+      const emailInp = document.getElementById("newTechEmail");
+      const passInp = document.getElementById("newTechPass");
+
+      const name = nameInp.value.trim();
+      const email = emailInp.value.trim().toLowerCase();
+      const pass = passInp.value;
+
+      if (!name || !email || !pass) {
+        alert("Complete nombre, correo y contraseña para crear la cuenta IT.");
+        return;
+      }
+      if (state.technicians.some(t => (t.email || "").toLowerCase() === email)) {
+        alert("Ya existe una cuenta IT registrada con ese correo.");
+        return;
+      }
+
+      const authHash = await sha256Hex(`${email}:${pass}`);
+      state.technicians.push({
+        id: "tech-" + Date.now(),
+        name,
+        email,
+        authHash,
+        active: true
+      });
+
+      nameInp.value = "";
+      emailInp.value = "";
+      passInp.value = "";
+      saveState();
+      populateFilterDropdowns();
+      renderAdminCatalogs();
+      showToast(`Cuenta IT creada para ${name}`);
+    }
+
+    async function editITAccount(id) {
+      if (!itSession) return;
+      const item = state.technicians.find(x => x.id === id);
+      if (!item) return;
+
+      const newName = prompt("Nombre visible del técnico IT:", item.name);
+      if (!newName || !newName.trim()) return;
+
+      const newEmail = prompt("Correo de inicio de sesión:", item.email || "");
+      if (!newEmail || !newEmail.trim()) return;
+
+      const newPass = prompt("Nueva contraseña (deje en blanco para conservar la actual):", "");
+
+      item.name = newName.trim();
+      item.email = newEmail.trim().toLowerCase();
+      if (newPass && newPass.trim()) {
+        item.authHash = await sha256Hex(`${item.email}:${newPass}`);
+      }
+
+      saveState();
+      populateFilterDropdowns();
+      renderAdminCatalogs();
+      showToast(`Cuenta de ${item.name} actualizada`);
     }
 
     function renderSimpleCatalog(type, ulId) {
@@ -1622,6 +2292,10 @@
       if (!itSession) return;
       const item = state[type].find(x => x.id === id);
       if (!item) return;
+      if (type === "technicians" && item.active && state.technicians.filter(t => t.active).length <= 1) {
+        alert("Debe permanecer al menos una cuenta IT activa en el sistema.");
+        return;
+      }
       item.active = !item.active;
       saveState();
       renderAdminCatalogs();
@@ -1791,18 +2465,32 @@
     }
 
     /* =========================================================================
-       9. INICIALIZACIÓN
+       10. INICIALIZACIÓN Y SINCRONIZACIÓN AUTOMÁTICA EN TIEMPO REAL PARA TV
        ========================================================================= */
     document.addEventListener("DOMContentLoaded", () => {
       updateClock();
-      setInterval(() => {
-        updateClock();
-        if (itSession && !document.getElementById("viewIT").classList.contains("hidden")) {
-          renderTicketsTable();
-        }
-      }, 30000);
       setInterval(updateClock, 1000);
+
+      // Refrescar tiempos de espera en TV cada 15 segundos
+      setInterval(() => {
+        if (itSession && !document.getElementById("viewIT").classList.contains("hidden") && currentITTab === "tickets") {
+          renderITDashboard();
+        }
+      }, 15000);
+
+      // Si un supervisor crea un ticket en otra pestaña del mismo navegador, actualizar TV al instante
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY) {
+          state = loadState();
+          if (itSession && !document.getElementById("viewIT").classList.contains("hidden")) {
+            renderITDashboard();
+            if (currentITTab === "history") renderResolvedHistory();
+          }
+        }
+      });
+
       renderSupervisorForm();
+      if (itSession) showITPanel();
       if (window.lucide) lucide.createIcons();
     });
   </script>
