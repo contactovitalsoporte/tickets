@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <title>CONTACTO VITAL – IT SUPPORT CENTER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    /* =========================================================================
+       SISTEMA DE DISEÑO — PALETA CORPORATIVA ESTRICTA CONTACTO VITAL
+       ========================================================================= */
     :root {
       --navy: #0b2545;
       --navy-hover: #133663;
@@ -14,9 +20,12 @@
       --blue-accent: #2563eb;
       --bg: #f3f6fa;
       --surface: #ffffff;
+      --surface-soft: #f8fafd;
       --border: #dbe3ee;
+      --border-subtle: #e8eef6;
       --text: #1e293b;
       --muted: #64748b;
+
       --crit: #dc2626;
       --crit-bg: #fef2f2;
       --urg: #ea580c;
@@ -27,60 +36,67 @@
       --norm-bg: #eff6ff;
       --ok: #16a34a;
       --ok-bg: #f0fdf4;
-      --radius: 10px;
-      --shadow: 0 2px 10px rgba(11, 37, 69, 0.06);
+
+      /* Tokens Apple / Soft UI */
+      --radius-xs: 8px;
+      --radius-sm: 11px;
+      --radius: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --shadow-xs: 0 1px 2px rgba(11, 37, 69, 0.04);
+      --shadow-sm: 0 2px 6px rgba(11, 37, 69, 0.04), 0 8px 20px rgba(11, 37, 69, 0.04);
+      --shadow-md: 0 4px 12px rgba(11, 37, 69, 0.05), 0 16px 32px rgba(11, 37, 69, 0.06);
+      --shadow-modal: 0 20px 45px rgba(11, 37, 69, 0.18), 0 4px 14px rgba(11, 37, 69, 0.08);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.48;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* MODO SALA TV (PANTALLA GRANDE PARA MONITOREO IT) */
-    body.tv-mode main {
-      max-width: 98vw;
-      padding: 1rem 1.25rem;
-    }
-    body.tv-mode .security-banner,
-    body.tv-mode .filters-bar,
-    body.tv-mode footer {
-      display: none !important;
-    }
-    body.tv-mode table {
-      font-size: 1.04rem;
-    }
-    body.tv-mode th {
-      font-size: 0.9rem;
-      padding: 0.95rem 0.9rem;
-    }
-    body.tv-mode td {
-      padding: 0.95rem 0.9rem;
-    }
-    body.tv-mode .kpi-card strong {
-      font-size: 2rem;
-    }
-    body.tv-mode .t-id {
-      font-size: 1.12rem;
+    button, select, input, textarea {
+      font: inherit;
     }
 
-    /* CABECERA */
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       CABECERA SUPERIOR CORPORATIVA (APPLE BAR)
+       ========================================================================= */
     header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.5rem;
+      padding: 0.7rem 1.5rem;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 1px 4px rgba(11, 37, 69, 0.04);
+      z-index: 60;
+      box-shadow: var(--shadow-xs);
     }
+
     .header-inner {
-      max-width: 1360px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -88,675 +104,1688 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-    body.tv-mode .header-inner { max-width: 98vw; }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
+
     .brand img {
       height: 44px;
       width: auto;
       object-fit: contain;
       display: block;
     }
+
     .brand-fallback {
       display: none;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(11, 37, 69, 0.16);
+      flex-shrink: 0;
+    }
+
     .brand-titles h1 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--navy);
-      letter-spacing: 0.2px;
+      letter-spacing: -0.01em;
       line-height: 1.15;
     }
+
     .brand-titles span {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--blue);
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       display: block;
+      margin-top: 1px;
     }
+
     .header-actions {
       display: flex;
       align-items: center;
       gap: 0.65rem;
       flex-wrap: wrap;
     }
+
     .clock-pill {
       font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 0.4rem 0.75rem;
-      border-radius: 999px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-soft);
+      padding: 0.44rem 0.85rem;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.48rem;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
     }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+      animation: pulseDot 2.2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+
     .user-pill {
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--navy);
-      background: #eff6ff;
+      background: var(--norm-bg);
       border: 1px solid #bfdbfe;
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.42rem;
     }
 
-    /* BOTONES */
-    button, select, input, textarea {
-      font: inherit;
-    }
+    /* =========================================================================
+       SISTEMA DE BOTONES TÁCTILES (SOFT UI / APPLE HIG)
+       ========================================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
+      gap: 0.48rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      transition: all 0.2s var(--ease-spring);
       white-space: nowrap;
+      user-select: none;
     }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-hover); }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-blue:hover { background: var(--blue-accent); }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-ok:hover { background: #15803d; }
+
+    .btn:active {
+      transform: scale(0.98) translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.16);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.22);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(29, 91, 155, 0.18);
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-accent);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.2);
+    }
+
+    .btn-ok:hover {
+      background: #15803d;
+    }
+
     .btn-outline {
       background: var(--surface);
       color: var(--navy);
       border-color: var(--border);
+      box-shadow: var(--shadow-xs);
     }
-    .btn-outline:hover { background: var(--bg); border-color: #cbd5e1; }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: #c2d0e2;
+    }
+
     .btn-outline.active-tv {
       background: var(--navy);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--navy);
     }
-    .btn-danger { background: var(--crit-bg); color: var(--crit); border-color: #fecaca; }
-    .btn-danger:hover { background: #fee2e2; }
-    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; border-radius: 6px; }
-    .btn-lg { padding: 0.85rem 1.4rem; font-size: 1rem; width: 100%; font-weight: 700; letter-spacing: 0.3px; }
 
-    /* CONTENEDORES */
+    .btn-danger {
+      background: var(--crit-bg);
+      color: var(--crit);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.79rem;
+      border-radius: var(--radius-xs);
+    }
+
+    .btn-lg {
+      padding: 0.92rem 1.5rem;
+      font-size: 0.96rem;
+      width: 100%;
+      font-weight: 700;
+      border-radius: 13px;
+      letter-spacing: 0.01em;
+    }
+
+    /* =========================================================================
+       CONTENEDOR GENERAL Y SUPERFICIES
+       ========================================================================= */
     main {
       flex: 1;
       width: 100%;
-      max-width: 1360px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 1.5rem;
     }
-    .hidden { display: none !important; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       padding: 1.5rem;
     }
 
-    /* PORTAL DE SUPERVISORES */
+    /* =========================================================================
+       ÁREA 1: PORTAL DE SUPERVISORES (EDITORIAL SPLIT + CARTOON CORPORATIVO)
+       ========================================================================= */
     .portal-wrap {
-      max-width: 640px;
-      margin: 0.5rem auto;
+      max-width: 1040px;
+      margin: 0.65rem auto;
     }
-    .portal-head {
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
+
+    .portal-shell {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
     }
-    .portal-head h2 {
-      color: var(--navy);
-      font-size: 1.3rem;
+
+    /* Panel Lateral Ilustrado del Portal */
+    .portal-aside {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .aside-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.11);
+      color: #dbeafe;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.34rem 0.75rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      width: fit-content;
+      margin-bottom: 1rem;
+    }
+
+    .portal-aside h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.55rem;
+    }
+
+    .portal-aside p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .cartoon-stage {
+      margin: 1.4rem 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1rem 0.75rem 0.6rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: center;
     }
+
+    .aside-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .aside-steps li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Área del Formulario */
+    .portal-main {
+      padding: 2.1rem 2.25rem;
+      background: var(--surface);
+    }
+
+    .portal-head {
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .portal-head h3 {
+      color: var(--navy);
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
     .portal-head p {
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 0.25rem;
+      font-size: 0.86rem;
+      margin-top: 0.22rem;
     }
+
+    .speed-badge {
+      background: var(--norm-bg);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Controles de Formulario */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 1.1rem;
     }
+
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
-    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
     label {
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--navy);
+      letter-spacing: -0.005em;
     }
+
     label .opt {
-      font-weight: 400;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-wrap .field-icon {
+      position: absolute;
+      left: 0.8rem;
+      color: var(--muted);
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      transition: color 0.18s ease;
+    }
+
+    .input-icon-wrap input,
+    .input-icon-wrap select {
+      padding-left: 2.35rem;
+    }
+
+    .input-icon-wrap:focus-within .field-icon {
+      color: var(--blue-accent);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
       width: 100%;
-      padding: 0.62rem 0.75rem;
+      padding: 0.66rem 0.85rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
       color: var(--text);
-      font-size: 0.92rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+
+    input:hover, select:hover, textarea:hover {
+      border-color: #c2d0e2;
+    }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
+      background: var(--surface);
       border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
     }
-    textarea { resize: vertical; min-height: 76px; }
 
-    /* SELECTOR RÁPIDO DE PRIORIDAD */
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    /* Selector Táctil de Prioridad estilo Apple */
     .prio-selector {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 0.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
     }
+
     .prio-option {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      padding: 0.55rem 0.5rem;
-      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      padding: 0.68rem 0.55rem;
+      border-radius: 12px;
       text-align: center;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
       cursor: pointer;
       user-select: none;
-      transition: all 0.15s;
-    }
-    .prio-option.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .prio-option[data-level="1"].active { background: var(--crit); border-color: var(--crit); }
-    .prio-option[data-level="2"].active { background: var(--urg); border-color: var(--urg); }
-    .prio-option[data-level="3"].active { background: var(--imp); border-color: var(--imp); }
-    .prio-option[data-level="4"].active { background: var(--blue); border-color: var(--blue); }
-
-    /* CONFIRMACIÓN DE TICKET */
-    .confirm-box {
-      text-align: center;
-      padding: 1.5rem 0.5rem;
-    }
-    .confirm-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--ok-bg);
-      color: var(--ok);
-      display: inline-flex;
+      transition: all 0.18s var(--ease-spring);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 0.85rem;
-    }
-    .ticket-code {
-      display: inline-block;
-      background: var(--bg);
-      border: 1px dashed var(--blue);
-      color: var(--navy);
-      font-size: 1.35rem;
-      font-weight: 800;
-      padding: 0.45rem 1.2rem;
-      border-radius: 8px;
-      margin: 0.65rem 0;
-      letter-spacing: 0.5px;
-    }
-    .confirm-meta {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
+      gap: 0.3rem;
     }
 
-    /* PANEL DE IT */
-    .it-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      margin-bottom: 1.2rem;
-      flex-wrap: wrap;
-    }
-    .it-tabs {
-      display: flex;
-      gap: 0.4rem;
+    .prio-option:hover {
+      border-color: #b9cae0;
       background: var(--surface);
-      padding: 0.3rem;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 0.5rem 0.95rem;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.87rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
-    .tab-count {
-      background: rgba(100, 116, 139, 0.16);
-      color: inherit;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-    .tab-btn.active .tab-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
+      transform: translateY(-1px);
     }
 
-    .security-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      margin-bottom: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    /* TARJETAS KPI */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.2rem;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: var(--radius);
-      padding: 0.9rem 1rem;
-      box-shadow: var(--shadow);
-    }
-    .kpi-card span {
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .kpi-card strong {
-      display: block;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 0.15rem;
-    }
-    .kpi-new { border-left-color: var(--blue-accent); }
-    .kpi-pend { border-left-color: #64748b; }
-    .kpi-proc { border-left-color: #0284c7; }
-    .kpi-urg { border-left-color: var(--urg); }
-    .kpi-urg strong { color: var(--urg); }
-    .kpi-crit { border-left-color: var(--crit); }
-    .kpi-crit strong { color: var(--crit); }
-    .kpi-res { border-left-color: var(--ok); }
-    .kpi-res strong { color: var(--ok); }
-
-    /* TARJETAS RESUMEN HISTORIAL POR TÉCNICO IT */
-    .tech-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.15rem;
-    }
-    .tech-stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.1rem;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.1s;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .tech-stat-card:hover { border-color: var(--blue-accent); transform: translateY(-1px); }
-    .tech-stat-card.selected {
-      border: 2px solid var(--navy);
-      background: #f8fafc;
-    }
-    .tech-stat-info strong {
-      display: block;
-      color: var(--navy);
-      font-size: 0.95rem;
-    }
-    .tech-stat-info span {
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
-    .tech-stat-num {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid #bbf7d0;
-      font-weight: 800;
-      font-size: 1.3rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 8px;
-    }
-
-    /* FILTROS Y TABLA */
-    .filters-bar {
-      display: grid;
-      grid-template-columns: 1fr 190px 190px auto;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      align-items: center;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-      min-width: 980px;
-    }
-    th {
-      background: var(--navy);
-      color: #fff;
-      text-align: left;
-      padding: 0.75rem 0.8rem;
-      font-weight: 600;
-      font-size: 0.79rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
-    td {
-      padding: 0.7rem 0.8rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f8fafc; }
-    tr.row-crit td { background: #fff5f5; }
-    tr.row-crit:hover td { background: #fee2e2; }
-    tr.row-new td:first-child { border-left: 4px solid var(--blue-accent); }
-    tr.row-crit td:first-child { border-left: 5px solid var(--crit); }
-
-    .t-id { font-weight: 800; color: var(--navy); white-space: nowrap; }
-    .t-sub { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-    .elapsed-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: #eff6ff;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-top: 3px;
-    }
-    .resolved-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--ok);
-      background: var(--ok-bg);
-      border: 1px solid #bbf7d0;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-top: 3px;
-    }
-
-    /* BADGES Y SELECTORES EN TABLA */
-    .badge {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .b-crit { background: var(--crit-bg); color: var(--crit); border: 1px solid #fecaca; }
-    .b-urg { background: var(--urg-bg); color: var(--urg); border: 1px solid #fed7aa; }
-    .b-imp { background: var(--imp-bg); color: var(--imp); border: 1px solid #fde68a; }
-    .b-norm { background: var(--norm-bg); color: var(--norm); border: 1px solid #bfdbfe; }
-
-    .inline-select {
-      padding: 0.32rem 0.45rem;
-      font-size: 0.81rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 600;
-      width: auto;
-      min-width: 118px;
-    }
-    .inline-select:disabled {
-      background: #f8fafc;
-      color: var(--text);
-      opacity: 0.9;
-      cursor: default;
-    }
-
-    .action-group {
-      display: flex;
-      gap: 0.35rem;
-      align-items: center;
-      flex-wrap: nowrap;
-    }
-
-    /* ADMINISTRACIÓN / CONFIGURACIÓN */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.2rem;
-    }
-    .admin-card h3 {
-      font-size: 1rem;
-      color: var(--navy);
-      margin-bottom: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
-    }
-    .inline-add {
-      display: flex;
-      gap: 0.45rem;
-      margin-bottom: 0.85rem;
-      flex-wrap: wrap;
-    }
-    .inline-add input, .inline-add select {
-      flex: 1;
-      min-width: 120px;
-      padding: 0.48rem 0.65rem;
-      font-size: 0.85rem;
-    }
-    .item-list {
-      list-style: none;
-      max-height: 300px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .item-list li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.55rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-    }
-    .item-list li:last-child { border-bottom: none; }
-    .item-list li.inactive {
-      background: #f8fafc;
-      color: var(--muted);
-    }
-    .item-list li.inactive .item-name { text-decoration: line-through; }
-    .item-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
-
-    /* MODALES */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 37, 69, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
-    .modal {
-      background: var(--surface);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 15px 35px rgba(11, 37, 69, 0.22);
-      border: 1px solid var(--border);
-    }
-    .modal-sm { max-width: 430px; }
-    .modal-header {
-      padding: 1rem 1.35rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg);
-    }
-    .modal-header h3 { color: var(--navy); font-size: 1.05rem; }
-    .modal-body { padding: 1.35rem; }
-    .login-error {
-      background: var(--crit-bg);
-      color: var(--crit);
-      border: 1px solid #fecaca;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      margin-bottom: 0.85rem;
-    }
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.85rem;
-      background: var(--bg);
-      padding: 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 1.1rem;
-      font-size: 0.85rem;
-    }
-    .detail-grid div strong {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .history-list {
-      list-style: none;
-      border-left: 2px solid var(--border);
-      margin-left: 0.5rem;
-      padding-left: 1rem;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .history-list li {
-      position: relative;
-      margin-bottom: 0.75rem;
-      font-size: 0.83rem;
-    }
-    .history-list li::before {
-      content: "";
-      position: absolute;
-      left: -1.32rem;
-      top: 0.35rem;
+    .prio-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--blue);
     }
-    .history-time { font-size: 0.74rem; color: var(--muted); display: block; }
 
-    /* TOAST DE NOTIFICACIÓN RÁPIDA */
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
+    .prio-option[data-level="1"] .prio-dot { background: var(--crit); }
+    .prio-option[data-level="2"] .prio-dot { background: var(--urg); }
+    .prio-option[data-level="3"] .prio-dot { background: var(--imp); }
+    .prio-option[data-level="4"] .prio-dot { background: var(--blue); }
+
+    .prio-option.active {
       background: var(--navy);
-      color: #fff;
-      padding: 0.75rem 1.15rem;
-      border-radius: 9px;
-      font-size: 0.86rem;
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .prio-option.active .prio-dot {
+      background: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+
+    .prio-option[data-level="1"].active { background: var(--crit); border-color: var(--crit); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.24); }
+    .prio-option[data-level="2"].active { background: var(--urg); border-color: var(--urg); box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22); }
+    .prio-option[data-level="3"].active { background: var(--imp); border-color: var(--imp); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22); }
+    .prio-option[data-level="4"].active { background: var(--blue); border-color: var(--blue); box-shadow: 0 4px 12px rgba(29, 91, 155, 0.22); }
+
+    /* Confirmación Ilustrada */
+    .confirm-box {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      animation: fadeSlideUp 0.32s var(--ease-spring);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .confirm-illustration {
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ticket-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--norm-bg);
+      border: 1.5px dashed var(--blue);
+      color: var(--navy);
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 0.55rem 1.45rem;
+      border-radius: 14px;
+      margin: 0.85rem 0;
+      letter-spacing: 0.03em;
+    }
+
+    .confirm-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* =========================================================================
+       ÁREA 2: PANEL EMPRESARIAL IT (SIDEBAR SAAS + WORKSPACE)
+       ========================================================================= */
+    .it-shell {
+      display: grid;
+      grid-template-columns: 262px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Sidebar Lateral Izquierdo */
+    .it-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1.15rem;
+      position: sticky;
+      top: 5.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .sidebar-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      padding: 0 0.55rem;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .it-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .tab-btn {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.25);
-      z-index: 200;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: all 0.18s var(--ease-spring);
+      text-align: left;
+    }
+
+    .tab-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-soft);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.16);
+    }
+
+    .tab-count {
+      background: var(--bg);
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Mini Tarjeta Salud de Cola en Sidebar */
+    .sidebar-health-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem;
+    }
+
+    .health-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.55rem;
+    }
+
+    .health-bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 0.45rem;
+    }
+
+    .health-bar-fill {
+      height: 100%;
+      background: var(--ok);
+      border-radius: var(--radius-pill);
+      transition: width 0.4s var(--ease-spring);
+    }
+
+    .health-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Acciones y Perfil en Sidebar */
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sidebar-actions .btn {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .sidebar-user-box {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .sidebar-user-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--norm-bg);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-text {
+      min-width: 0;
+    }
+
+    .sidebar-user-text strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user-text span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    /* Área Principal Derecha (Workspace IT) */
+    .it-workspace {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .workspace-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.35rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .workspace-title h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
+    .workspace-title p {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .workspace-quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .security-banner {
+      background: var(--norm-bg);
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      padding: 0.72rem 1.1rem;
+      border-radius: 13px;
+      font-size: 0.81rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .security-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* =========================================================================
+       TARJETAS KPI Y GRÁFICOS VISUALES EN TIEMPO REAL
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .kpi-card span.kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .kpi-icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--norm-bg);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 1.68rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-new .kpi-icon-box { background: var(--norm-bg); color: var(--blue-accent); }
+    .kpi-pend .kpi-icon-box { background: #f1f5f9; color: var(--muted); }
+    .kpi-proc .kpi-icon-box { background: var(--norm-bg); color: var(--blue); }
+    .kpi-urg .kpi-icon-box { background: var(--urg-bg); color: var(--urg); }
+    .kpi-urg strong { color: var(--urg); }
+    .kpi-crit { border-color: #fecaca; }
+    .kpi-crit .kpi-icon-box { background: var(--crit-bg); color: var(--crit); }
+    .kpi-crit strong { color: var(--crit); }
+    .kpi-res .kpi-icon-box { background: var(--ok-bg); color: var(--ok); }
+    .kpi-res strong { color: var(--ok); }
+
+    /* Panel Analítico Visual (Gráficos Puros SVG/CSS) */
+    .analytics-strip {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .analytics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .analytics-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .analytics-head h4 {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .analytics-head span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stacked-bar {
+      height: 12px;
+      width: 100%;
+      background: var(--bg);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .stacked-seg {
+      height: 100%;
+      transition: width 0.35s var(--ease-spring);
+      min-width: 0;
+    }
+
+    .analytics-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.77rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .donut-svg {
+      width: 66px;
+      height: 66px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+    }
+
+    .donut-meta strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .donut-meta span {
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* =========================================================================
+       TARJETAS PRODUCTIVIDAD POR TÉCNICO IT (HISTORIAL)
+       ========================================================================= */
+    .tech-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .tech-stat-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .tech-stat-card:hover {
+      border-color: var(--blue-accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tech-stat-card.selected {
+      border-color: var(--navy);
+      background: var(--norm-bg);
+    }
+
+    .tech-stat-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .tech-stat-info strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.93rem;
+      font-weight: 800;
+    }
+
+    .tech-stat-info span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .tech-stat-num {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #bbf7d0;
+      font-weight: 800;
+      font-size: 1.25rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: 11px;
+    }
+
+    /* =========================================================================
+       FILTROS Y TABLA DE DATOS SAAS PREMIUM
+       ========================================================================= */
+    .table-panel {
+      padding: 1.2rem;
+    }
+
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1fr 195px 195px auto;
+      gap: 0.75rem;
+      margin-bottom: 1.05rem;
+      align-items: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 980px;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.82rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.82rem 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      transition: background 0.14s ease;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: var(--surface-soft);
+    }
+
+    tr.row-new td:first-child {
+      box-shadow: inset 4px 0 0 var(--blue-accent);
+    }
+
+    tr.row-crit td {
+      background: #fff8f8;
+    }
+
+    tr.row-crit:hover td {
+      background: #fef2f2;
+    }
+
+    tr.row-crit td:first-child {
+      box-shadow: inset 5px 0 0 var(--crit);
+    }
+
+    .t-id {
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    .t-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .person-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .person-mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-size: 0.71rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .elapsed-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--norm-bg);
+      border: 1px solid #dbeafe;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .resolved-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid #bbf7d0;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      margin-top: 3px;
+    }
+
+    /* Badges de Prioridad y Píldoras de Estado */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .b-crit { background: var(--crit-bg); color: var(--crit); border: 1px solid #fecaca; }
+    .b-urg  { background: var(--urg-bg);  color: var(--urg);  border: 1px solid #fed7aa; }
+    .b-imp  { background: var(--imp-bg);  color: var(--imp);  border: 1px solid #fde68a; }
+    .b-norm { background: var(--norm-bg); color: var(--norm); border: 1px solid #bfdbfe; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.2rem 0.58rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .st-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .st-nuevo    { background: var(--norm-bg); color: var(--blue-accent); border: 1px solid #bfdbfe; }
+    .st-pend     { background: #f1f5f9; color: var(--muted); border: 1px solid var(--border); }
+    .st-proceso  { background: var(--norm-bg); color: var(--blue); border: 1px solid #93c5fd; }
+    .st-espera   { background: var(--imp-bg); color: var(--imp); border: 1px solid #fde68a; }
+    .st-resuelto { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
+
+    .inline-select {
+      padding: 0.36rem 0.55rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 600;
+      width: auto;
+      min-width: 124px;
+      cursor: pointer;
+    }
+
+    .inline-select:disabled {
+      background: var(--surface-soft);
+      color: var(--muted);
+      opacity: 0.88;
+      cursor: not-allowed;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    .empty-state-box {
+      text-align: center;
+      padding: 2.6rem 1.25rem;
+    }
+
+    .empty-state-box h4 {
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 0.65rem;
+    }
+
+    .empty-state-box p {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 0.2rem;
+    }
+
+    /* =========================================================================
+       ADMINISTRACIÓN / CONFIGURACIÓN (BENTO GRID)
+       ========================================================================= */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .admin-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.7rem;
+    }
+
+    .inline-add {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .inline-add input,
+    .inline-add select {
+      flex: 1;
+      min-width: 130px;
+      padding: 0.52rem 0.72rem;
+      font-size: 0.85rem;
+    }
+
+    .item-list {
+      list-style: none;
+      max-height: 310px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .item-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      background: var(--surface);
+    }
+
+    .item-list li:last-child {
+      border-bottom: none;
+    }
+
+    .item-list li.inactive {
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .item-list li.inactive .item-name {
+      text-decoration: line-through;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       MODALES ESTILO APPLE SHEET / INSPECTOR
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.48);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      animation: fadeBackdrop 0.18s ease;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-modal);
+      border: 1px solid var(--border);
+      animation: modalPop 0.24s var(--ease-spring);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      padding: 1.05rem 1.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .modal-header h3 {
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-body {
+      padding: 1.45rem;
+    }
+
+    .login-illustration-banner {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .login-error {
+      background: var(--crit-bg);
+      color: var(--crit);
+      border: 1px solid #fecaca;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      background: var(--surface-soft);
+      padding: 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.15rem;
+      font-size: 0.85rem;
+    }
+
+    .detail-grid div strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .comment-bubble {
+      background: var(--surface-soft);
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 0.55rem;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+    }
+
+    .history-list {
+      list-style: none;
+      border-left: 2px solid var(--border);
+      margin-left: 0.55rem;
+      padding-left: 1.1rem;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .history-list li {
+      position: relative;
+      margin-bottom: 0.8rem;
+      font-size: 0.83rem;
+    }
+
+    .history-list li::before {
+      content: "";
+      position: absolute;
+      left: -1.42rem;
+      top: 0.34rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 3px var(--norm-bg);
+    }
+
+    .history-time {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* Diálogo Inline para Prompts/Avisos (Evita bloqueos en iframes) */
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      margin-top: 1.1rem;
+    }
+
+    /* TOAST CÁPSULA FLOTANTE ESTILO iOS */
+    .toast {
+      position: fixed;
+      bottom: 1.35rem;
+      right: 1.35rem;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.78rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(11, 37, 69, 0.25);
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      animation: fadeSlideUp 0.25s var(--ease-spring);
+    }
+
     footer {
       text-align: center;
-      padding: 1rem;
+      padding: 1.1rem;
       font-size: 0.78rem;
+      font-weight: 500;
       color: var(--muted);
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
 
+    /* =========================================================================
+       MODO SALA TV (PANTALLA GRANDE DE MONITOREO EN VIVO)
+       ========================================================================= */
+    body.tv-mode main {
+      max-width: 98vw;
+      padding: 1rem 1.25rem;
+    }
+
+    body.tv-mode .header-inner {
+      max-width: 98vw;
+    }
+
+    body.tv-mode .it-shell {
+      grid-template-columns: 1fr;
+    }
+
+    body.tv-mode .it-sidebar,
+    body.tv-mode .security-banner,
+    body.tv-mode .filters-bar,
+    body.tv-mode .analytics-strip,
+    body.tv-mode footer {
+      display: none !important;
+    }
+
+    body.tv-mode table {
+      font-size: 1.04rem;
+    }
+
+    body.tv-mode th {
+      font-size: 0.88rem;
+      padding: 0.95rem 0.95rem;
+    }
+
+    body.tv-mode td {
+      padding: 0.95rem 0.95rem;
+    }
+
+    body.tv-mode .kpi-card strong {
+      font-size: 2.05rem;
+    }
+
+    body.tv-mode .t-id {
+      font-size: 1.12rem;
+    }
+
+    /* =========================================================================
+       RESPONSIVE DESIGN (DESKTOP, TABLET Y CELULARES)
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .it-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .it-sidebar {
+        position: static;
+      }
+
+      .it-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        width: auto;
+        flex: 1;
+        min-width: 185px;
+      }
+
+      .sidebar-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .sidebar-actions .btn {
+        width: auto;
+        flex: 1;
+      }
+
+      .analytics-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .portal-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .portal-aside {
+        padding: 1.5rem;
+      }
+
+      .cartoon-stage {
+        display: none;
+      }
+
+      .portal-main {
+        padding: 1.5rem;
+      }
+    }
+
     @media (max-width: 768px) {
-      main { padding: 1rem; }
-      .form-grid { grid-template-columns: 1fr; }
-      .filters-bar { grid-template-columns: 1fr; }
-      .clock-pill { display: none; }
+      main {
+        padding: 1rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prio-selector {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .clock-pill {
+        display: none;
+      }
+
+      .portal-head {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- CABECERA CORPORATIVA -->
+  <!-- =========================================================================
+       CABECERA CORPORATIVA
+       ========================================================================= -->
   <header>
     <div class="header-inner">
       <div class="brand">
@@ -767,11 +1796,11 @@
           onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
         />
         <div class="brand-fallback" id="brandFallback">
-          <svg width="42" height="42" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="88" height="88" rx="18" fill="#0B2545"/>
-            <rect x="7" y="7" width="74" height="74" rx="13" stroke="#2563EB" stroke-width="3"/>
-            <polyline points="14,45 29,45 37,24 47,66 56,36 63,45 74,45" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="4,23 13,23 18,10 24,34 30,17 34,23 40,23" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
           <div class="brand-titles">
             <h1>CONTACTO VITAL</h1>
             <span>IT SUPPORT CENTER</span>
@@ -780,13 +1809,16 @@
       </div>
 
       <div class="header-actions">
-        <div class="clock-pill" title="Zona horaria America/Bogota">
-          <i data-lucide="clock" style="width:14px;height:14px;"></i>
+        <div class="clock-pill" title="Zona horaria oficial America/Bogota">
+          <span class="live-dot"></span>
+          <i data-lucide="clock" style="width:14px;height:14px;color:var(--blue)"></i>
           <span id="bogotaClock">--:--</span>
         </div>
+
         <div id="activeUserPill" class="user-pill hidden"></div>
+
         <button class="btn btn-outline" id="btnToggleAccess" onclick="handleAccessButton()">
-          <i data-lucide="lock" style="width:16px;height:16px;"></i>
+          <i data-lucide="lock" style="width:15px;height:15px;"></i>
           <span>Panel IT</span>
         </button>
       </div>
@@ -794,283 +1826,522 @@
   </header>
 
   <main>
-    <!-- ==========================================
+    <!-- =========================================================================
          ÁREA 1: PORTAL PÚBLICO DE SUPERVISORES
-         ========================================== -->
+         ========================================================================= -->
     <section id="viewSupervisor" class="portal-wrap">
-      <div class="card">
-        <div id="supervisorFormWrap">
-          <div class="portal-head">
-            <h2><i data-lucide="headset" style="width:22px;height:22px;color:var(--blue)"></i> Reporte Rápido de Soporte IT</h2>
-            <p>Portal de Supervisores — Complete los campos para generar un ticket inmediato.</p>
-          </div>
+      <div class="portal-shell">
+        <!-- Columna Editorial + Ilustración Cartoon Corporativa -->
+        <aside class="portal-aside">
+          <div>
+            <span class="aside-pill">
+              <i data-lucide="zap" style="width:13px;height:13px;"></i>
+              Mesa de Ayuda Directa
+            </span>
+            <h2>Soporte Técnico para Operación</h2>
+            <p>Reporte incidencias de hardware, red, Picallex o accesos en segundos. El equipo IT recibe su solicitud en tiempo real en la pantalla de monitoreo.</p>
 
-          <form id="ticketForm" onsubmit="submitTicket(event)">
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="supSelect">Supervisor *</label>
-                <select id="supSelect" required></select>
-              </div>
+            <!-- Ilustración Cartoon Corporativa Moderna (Paleta estricta Contacto Vital) -->
+            <div class="cartoon-stage" aria-hidden="true">
+              <svg width="230" height="168" viewBox="0 0 230 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Base escritorio suave -->
+                <rect x="18" y="138" width="194" height="8" rx="4" fill="#1D5B9B" opacity="0.45"/>
+                <!-- Ventana flotante de diagnóstico IT -->
+                <rect x="128" y="20" width="82" height="58" rx="10" fill="#FFFFFF" stroke="#DBE3EE" stroke-width="2"/>
+                <rect x="136" y="29" width="32" height="6" rx="3" fill="#0B2545"/>
+                <rect x="136" y="41" width="52" height="5" rx="2.5" fill="#DBE3EE"/>
+                <rect x="136" y="51" width="40" height="5" rx="2.5" fill="#DBE3EE"/>
+                <circle cx="194" cy="62" r="9" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+                <path d="M190.5 62L193 64.5L198 59.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-              <div class="form-group">
-                <label for="equipoInput">Equipo afectado <span class="opt">(Opcional)</span></label>
-                <input type="text" id="equipoInput" placeholder="Ej: PC-12, Puesto 05 o Asesor" />
-              </div>
+                <!-- Personaje Especialista IT (Cartoon corporativo limpio) -->
+                <!-- Hombros / Chaqueta corporativa -->
+                <path d="M46 138C46 113 64 101 86 101C108 101 126 113 126 138H46Z" fill="#2563EB"/>
+                <path d="M75 101L86 118L97 101" fill="#FFFFFF"/>
+                <!-- Cuello y Rostro amigable -->
+                <rect x="79" y="88" width="14" height="16" rx="6" fill="#F8FAFC"/>
+                <circle cx="86" cy="68" r="24" fill="#F8FAFC" stroke="#0B2545" stroke-width="2.5"/>
+                <!-- Cabello moderno -->
+                <path d="M62 64C62 48 73 40 88 40C101 40 110 48 110 61C104 56 96 54 86 55C75 56 67 59 62 64Z" fill="#0B2545"/>
+                <!-- Ojos y sonrisa -->
+                <circle cx="78" cy="68" r="2.4" fill="#0B2545"/>
+                <circle cx="94" cy="68" r="2.4" fill="#0B2545"/>
+                <path d="M80 77C82.5 80 89.5 80 92 77" stroke="#0B2545" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Diadema / Headset IT -->
+                <path d="M60 68C60 51 71.5 41 86 41C100.5 41 112 51 112 68" stroke="#1D5B9B" stroke-width="4" stroke-linecap="round"/>
+                <rect x="55" y="61" width="8" height="16" rx="4" fill="#0B2545"/>
+                <rect x="109" y="61" width="8" height="16" rx="4" fill="#0B2545"/>
+                <path d="M112 75C112 83 103 86 93 86" stroke="#0B2545" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="92" cy="86" r="3" fill="#2563EB"/>
 
-              <div class="form-group">
-                <label for="catSelect">Categoría *</label>
-                <select id="catSelect" required onchange="populateProblemsSelect()"></select>
-              </div>
-
-              <div class="form-group">
-                <label for="probSelect">Problema específico *</label>
-                <select id="probSelect" required></select>
-              </div>
-
-              <div class="form-group full">
-                <label>Prioridad *</label>
-                <div id="prioSelector" class="prio-selector"></div>
-                <input type="hidden" id="prioInput" required />
-              </div>
-
-              <div class="form-group full">
-                <label for="descInput">Descripción adicional <span class="opt">(Opcional)</span></label>
-                <textarea id="descInput" placeholder="Detalles breves si es necesario..."></textarea>
-              </div>
-
-              <div class="form-group full" style="margin-top:0.35rem;">
-                <button type="submit" class="btn btn-primary btn-lg">
-                  <i data-lucide="send" style="width:18px;height:18px;"></i>
-                  ENVIAR REPORTE
-                </button>
-              </div>
+                <!-- Laptop corporativa -->
+                <rect x="88" y="103" width="66" height="35" rx="6" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.5"/>
+                <circle cx="121" cy="120.5" r="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+              </svg>
             </div>
-          </form>
-        </div>
-
-        <!-- Pantalla de confirmación inmediata -->
-        <div id="supervisorConfirmWrap" class="confirm-box hidden">
-          <div class="confirm-icon">
-            <i data-lucide="check-circle-2" style="width:34px;height:34px;"></i>
           </div>
-          <h3 style="color:var(--navy);font-size:1.25rem;">¡Reporte enviado al equipo de IT!</h3>
-          <div class="ticket-code" id="confirmTicketId">CV-1001</div>
-          <div class="confirm-meta" id="confirmTicketMeta"></div>
-          <button class="btn btn-blue" onclick="resetSupervisorForm()">
-            <i data-lucide="plus" style="width:16px;height:16px;"></i>
-            Crear nuevo reporte
-          </button>
+
+          <ul class="aside-steps">
+            <li><span class="step-num">1</span> Seleccione su nombre y categoría</li>
+            <li><span class="step-num">2</span> Indique el problema y nivel de urgencia</li>
+            <li><span class="step-num">3</span> Reciba su código de ticket al instante</li>
+          </ul>
+        </aside>
+
+        <!-- Columna Principal del Formulario -->
+        <div class="portal-main">
+          <div id="supervisorFormWrap">
+            <div class="portal-head">
+              <div>
+                <h3>
+                  <i data-lucide="headset" style="width:22px;height:22px;color:var(--blue)"></i>
+                  Reporte Rápido de Soporte IT
+                </h3>
+                <p>Portal de Supervisores — Complete los campos para generar un ticket inmediato.</p>
+              </div>
+              <span class="speed-badge">
+                <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
+                ~15 seg
+              </span>
+            </div>
+
+            <form id="ticketForm" onsubmit="submitTicket(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="supSelect">Supervisor *</label>
+                  <div class="input-icon-wrap">
+                    <i data-lucide="user-check" class="field-icon"></i>
+                    <select id="supSelect" required></select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="equipoInput">Equipo afectado <span class="opt">(Opcional)</span></label>
+                  <div class="input-icon-wrap">
+                    <i data-lucide="monitor" class="field-icon"></i>
+                    <input type="text" id="equipoInput" placeholder="Ej: PC-12, Puesto 05 o Asesor" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="catSelect">Categoría *</label>
+                  <div class="input-icon-wrap">
+                    <i data-lucide="layers" class="field-icon"></i>
+                    <select id="catSelect" required onchange="populateProblemsSelect()"></select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="probSelect">Problema específico *</label>
+                  <div class="input-icon-wrap">
+                    <i data-lucide="wrench" class="field-icon"></i>
+                    <select id="probSelect" required></select>
+                  </div>
+                </div>
+
+                <div class="form-group full">
+                  <label>Prioridad del incidente *</label>
+                  <div id="prioSelector" class="prio-selector"></div>
+                  <input type="hidden" id="prioInput" required />
+                </div>
+
+                <div class="form-group full">
+                  <label for="descInput">Descripción adicional <span class="opt">(Opcional)</span></label>
+                  <textarea id="descInput" placeholder="Agregue detalles breves para agilizar el diagnóstico..."></textarea>
+                </div>
+
+                <div class="form-group full" style="margin-top:0.35rem;">
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <i data-lucide="send" style="width:18px;height:18px;"></i>
+                    ENVIAR REPORTE A SOPORTE IT
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Pantalla de confirmación inmediata con ilustración cartoon corporativa -->
+          <div id="supervisorConfirmWrap" class="confirm-box hidden">
+            <div class="confirm-illustration" aria-hidden="true">
+              <svg width="132" height="112" viewBox="0 0 132 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="66" cy="58" r="44" fill="#EFF6FF"/>
+                <!-- Clipboard Ticket Corporativo -->
+                <rect x="38" y="22" width="56" height="72" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.5"/>
+                <rect x="52" y="15" width="28" height="12" rx="6" fill="#1D5B9B"/>
+                <rect x="48" y="39" width="24" height="5" rx="2.5" fill="#DBE3EE"/>
+                <rect x="48" y="49" width="36" height="5" rx="2.5" fill="#DBE3EE"/>
+                <!-- Sello Verde Verificado -->
+                <circle cx="88" cy="76" r="18" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/>
+                <path d="M81 76.5L86 81.5L95.5 71.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 style="color:var(--navy);font-size:1.35rem;font-weight:800;">¡Reporte recibido en Sala IT!</h3>
+            <p style="color:var(--muted);font-size:0.87rem;margin-top:0.2rem;">Su solicitud ya se encuentra visible en la cola activa de atención.</p>
+            <div>
+              <div class="ticket-code" id="confirmTicketId">CV-1001</div>
+            </div>
+            <div class="confirm-meta" id="confirmTicketMeta"></div>
+            <button class="btn btn-blue" onclick="resetSupervisorForm()">
+              <i data-lucide="plus-circle" style="width:17px;height:17px;"></i>
+              Crear nuevo reporte
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         ÁREA 2: PANEL PRIVADO DE IT
-         ========================================== -->
+    <!-- =========================================================================
+         ÁREA 2: PANEL PRIVADO DE IT (SIDEBAR SAAS + WORKSPACE)
+         ========================================================================= -->
     <section id="viewIT" class="hidden">
-      <div class="security-banner">
-        <div>
-          <strong>Cola en vivo para TV activa:</strong> Los casos marcados como <strong>Resuelto</strong> o <strong>Cerrado</strong> salen automáticamente de la cola pendiente y pasan a <strong>Historial Resueltos por IT</strong>.
-        </div>
-        <button class="btn btn-outline btn-sm" onclick="logoutIT()">
-          <i data-lucide="log-out" style="width:14px;height:14px;"></i> Cerrar sesión IT
-        </button>
-      </div>
+      <div class="it-shell">
 
-      <div class="it-topbar">
-        <div class="it-tabs">
-          <button class="tab-btn active" id="tabBtnTickets" onclick="switchITTab('tickets')">
-            <i data-lucide="tv" style="width:16px;height:16px;"></i>
-            Cola Activa (Sala TV)
-            <span class="tab-count" id="badgeOpenCount">0</span>
-          </button>
-          <button class="tab-btn" id="tabBtnHistory" onclick="switchITTab('history')">
-            <i data-lucide="check-check" style="width:16px;height:16px;"></i>
-            Historial Resueltos por IT
-            <span class="tab-count" id="badgeResolvedCount">0</span>
-          </button>
-          <button class="tab-btn" id="tabBtnAdmin" onclick="switchITTab('admin')">
-            <i data-lucide="settings" style="width:16px;height:16px;"></i>
-            Configuración y Cuentas IT
-          </button>
-        </div>
+        <!-- MENÚ LATERAL SAAS -->
+        <aside class="it-sidebar">
+          <div>
+            <span class="sidebar-group-label">Operación IT</span>
+            <nav class="it-nav">
+              <button class="tab-btn active" id="tabBtnTickets" onclick="switchITTab('tickets')">
+                <span class="tab-btn-left">
+                  <i data-lucide="tv" style="width:17px;height:17px;"></i>
+                  <span>Cola Activa (TV)</span>
+                </span>
+                <span class="tab-count" id="badgeOpenCount">0</span>
+              </button>
 
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" id="btnTVMode" onclick="toggleTVMode()" title="Optimizar vista para televisor en sala IT">
-            <i data-lucide="maximize-2" style="width:14px;height:14px;"></i>
-            <span>Modo Sala TV</span>
-          </button>
-          <button class="btn btn-outline btn-sm" onclick="goToPublicPortal()">
-            <i data-lucide="external-link" style="width:14px;height:14px;"></i> Formulario Supervisores
-          </button>
-        </div>
-      </div>
+              <button class="tab-btn" id="tabBtnHistory" onclick="switchITTab('history')">
+                <span class="tab-btn-left">
+                  <i data-lucide="check-check" style="width:17px;height:17px;"></i>
+                  <span>Historial Resueltos</span>
+                </span>
+                <span class="tab-count" id="badgeResolvedCount">0</span>
+              </button>
 
-      <!-- SUB-VISTA 1: COLA ACTIVA / PENDIENTES (PANTALLA TV SALA IT) -->
-      <div id="itTabTickets">
-        <div class="kpi-grid" id="kpiContainer"></div>
-
-        <div class="card" style="padding:1.1rem;">
-          <div class="filters-bar">
-            <input type="text" id="searchInput" placeholder="Buscar en casos pendientes (ID, supervisor, problema, equipo o técnico)..." oninput="renderTicketsTable()" />
-            <select id="filterState" onchange="renderTicketsTable()">
-              <option value="">Estados activos (Todos)</option>
-            </select>
-            <select id="filterPrio" onchange="renderTicketsTable()">
-              <option value="">Todas las prioridades</option>
-            </select>
-            <button class="btn btn-outline" onclick="clearFilters()">Limpiar</button>
+              <button class="tab-btn" id="tabBtnAdmin" onclick="switchITTab('admin')">
+                <span class="tab-btn-left">
+                  <i data-lucide="sliders" style="width:17px;height:17px;"></i>
+                  <span>Configuración IT</span>
+                </span>
+              </button>
+            </nav>
           </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Recepción / Espera</th>
-                  <th>Supervisor</th>
-                  <th>Problema</th>
-                  <th>Equipo</th>
-                  <th>Prioridad</th>
-                  <th>Técnico IT</th>
-                  <th>Estado Activo</th>
-                  <th>Acciones Rápidas</th>
-                </tr>
-              </thead>
-              <tbody id="ticketsTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-VISTA 2: HISTORIAL DE CASOS RESUELTOS POR CADA IT -->
-      <div id="itTabHistory" class="hidden">
-        <div class="tech-stats-grid" id="techStatsContainer"></div>
-
-        <div class="card" style="padding:1.1rem;">
-          <div class="filters-bar">
-            <input type="text" id="historySearchInput" placeholder="Buscar en historial por ID, solución, problema, supervisor o equipo..." oninput="renderResolvedHistory()" />
-            <select id="filterHistoryTech" onchange="renderResolvedHistory()">
-              <option value="">Todos los técnicos IT</option>
-            </select>
-            <select id="filterHistoryPrio" onchange="renderResolvedHistory()">
-              <option value="">Todas las prioridades</option>
-            </select>
-            <button class="btn btn-outline" onclick="clearHistoryFilters()">Ver todos</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Resuelto por (IT)</th>
-                  <th>Fecha / Hora Solución</th>
-                  <th>Supervisor</th>
-                  <th>Problema / Equipo</th>
-                  <th>Solución Aplicada</th>
-                  <th>Estado Final</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="historyTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-VISTA 3: ADMINISTRACIÓN DE CATÁLOGOS Y CUENTAS IT (EXCLUSIVO ADMIN) -->
-      <div id="itTabAdmin" class="hidden">
-        <div class="admin-grid">
-          <!-- Cuentas de Acceso IT (Correo + Contraseña + Nombre Técnico) -->
-          <div class="card admin-card" style="grid-column: 1 / -1;">
-            <h3><i data-lucide="key-round" style="width:18px;height:18px;color:var(--blue)"></i> Cuentas de Acceso y Técnicos IT (Inicio de Sesión por Correo)</h3>
-            <div class="inline-add">
-              <input type="text" id="newTechName" placeholder="Nombre en panel (Ej: Carlos IT)" />
-              <input type="email" id="newTechEmail" placeholder="correo@contactovitalllc.com" />
-              <input type="password" id="newTechPass" placeholder="Contraseña de acceso" />
-              <button class="btn btn-primary btn-sm" onclick="addITAccount()">Crear cuenta IT</button>
+          <!-- Mini Monitor SLA / Tasa Resolución -->
+          <div class="sidebar-health-card">
+            <div class="health-head">
+              <span>Eficiencia de Resolución</span>
+              <span id="sidebarRateLabel" style="color:var(--ok);">0%</span>
             </div>
-            <ul class="item-list" id="listTechnicians"></ul>
-          </div>
-
-          <!-- Supervisores -->
-          <div class="card admin-card">
-            <h3><i data-lucide="users" style="width:18px;height:18px;color:var(--blue)"></i> Supervisores</h3>
-            <div class="inline-add">
-              <input type="text" id="newSupName" placeholder="Nombre del supervisor" />
-              <button class="btn btn-primary btn-sm" onclick="addCatalogItem('supervisors', 'newSupName')">Agregar</button>
+            <div class="health-bar-track">
+              <div class="health-bar-fill" id="sidebarRateBar" style="width:0%"></div>
             </div>
-            <ul class="item-list" id="listSupervisors"></ul>
-          </div>
-
-          <!-- Prioridades -->
-          <div class="card admin-card">
-            <h3><i data-lucide="flame" style="width:18px;height:18px;color:var(--blue)"></i> Prioridades</h3>
-            <div class="inline-add">
-              <input type="text" id="newPrioName" placeholder="Nombre prioridad" />
-              <select id="newPrioLevel" title="Nivel de urgencia (1 = más urgente)" style="max-width:135px;">
-                <option value="1">Nivel 1 (Crítico)</option>
-                <option value="2">Nivel 2 (Urgente)</option>
-                <option value="3">Nivel 3 (Importante)</option>
-                <option value="4" selected>Nivel 4 (Normal)</option>
-              </select>
-              <button class="btn btn-primary btn-sm" onclick="addPriorityItem()">Agregar</button>
+            <div class="health-sub">
+              <span id="sidebarActiveLabel">0 en cola</span>
+              <span id="sidebarSolvedLabel">0 resueltos</span>
             </div>
-            <ul class="item-list" id="listPriorities"></ul>
           </div>
 
-          <!-- Categorías y Problemas -->
-          <div class="card admin-card" style="grid-column: 1 / -1;">
-            <h3><i data-lucide="folder-tree" style="width:18px;height:18px;color:var(--blue)"></i> Categorías y Problemas de Soporte</h3>
-            <div class="form-grid">
+          <!-- Accesos Rápidos -->
+          <div>
+            <span class="sidebar-group-label">Vista y Accesos</span>
+            <div class="sidebar-actions">
+              <button class="btn btn-outline btn-sm" onclick="toggleTVMode()" title="Expandir tabla para televisor de monitoreo IT">
+                <i data-lucide="maximize-2" style="width:15px;height:15px;"></i>
+                <span>Activar Modo Sala TV</span>
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="goToPublicPortal()">
+                <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+                <span>Formulario Supervisores</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Usuario Activo y Cierre de Sesión -->
+          <div class="sidebar-user-box">
+            <div class="sidebar-user-meta">
+              <div class="avatar-circle" id="sidebarUserInitials">IT</div>
+              <div class="sidebar-user-text">
+                <strong id="sidebarUserName">Técnico IT</strong>
+                <span id="sidebarUserRole">Departamento IT</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="logoutIT()" title="Cerrar sesión IT">
+              <i data-lucide="log-out" style="width:14px;height:14px;"></i>
+            </button>
+          </div>
+        </aside>
+
+        <!-- ÁREA DE TRABAJO PRINCIPAL IT -->
+        <div class="it-workspace">
+
+          <!-- Barra Superior Contextual (Visible también en Modo Sala TV para poder salir) -->
+          <div class="workspace-topbar">
+            <div class="workspace-title">
+              <h2 id="workspaceHeading">
+                <i data-lucide="activity" style="width:20px;height:20px;color:var(--blue)"></i>
+                <span>Cola Activa de Soporte IT</span>
+              </h2>
+              <p id="workspaceSubheading">Monitoreo en tiempo real sincronizado con America/Bogota • Ordenado por criticidad y tiempo de espera.</p>
+            </div>
+
+            <div class="workspace-quick-bar">
+              <button class="btn btn-outline btn-sm" id="btnTVMode" onclick="toggleTVMode()" title="Optimizar vista para televisor en sala IT">
+                <i data-lucide="maximize-2" style="width:14px;height:14px;"></i>
+                <span>Modo Sala TV</span>
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="goToPublicPortal()">
+                <i data-lucide="file-plus-2" style="width:14px;height:14px;"></i>
+                <span>Portal Supervisores</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="security-banner">
+            <div class="security-banner-left">
+              <i data-lucide="radio" style="width:17px;height:17px;color:var(--blue);flex-shrink:0;"></i>
               <div>
-                <label style="margin-bottom:0.4rem;display:block;">1. Categorías</label>
-                <div class="inline-add">
-                  <input type="text" id="newCatName" placeholder="Nueva categoría..." />
-                  <button class="btn btn-primary btn-sm" onclick="addCategory()">Crear categoría</button>
+                <strong>Cola en vivo para TV activa:</strong> Los casos marcados como <strong>Resuelto</strong> o <strong>Cerrado</strong> salen automáticamente de pendientes y pasan a <strong>Historial Resueltos por IT</strong>.
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="logoutIT()">
+              <i data-lucide="log-out" style="width:14px;height:14px;"></i> Cerrar sesión IT
+            </button>
+          </div>
+
+          <!-- ==========================================
+               SUB-VISTA 1: COLA ACTIVA (SALA TV)
+               ========================================== -->
+          <div id="itTabTickets">
+            <!-- 7 Tarjetas KPI -->
+            <div class="kpi-grid" id="kpiContainer"></div>
+
+            <!-- Panel Gráfico de Distribución en Vivo -->
+            <div class="analytics-strip" id="analyticsContainer"></div>
+
+            <!-- Tabla de Casos Activos -->
+            <div class="card table-panel">
+              <div class="filters-bar">
+                <div class="input-icon-wrap">
+                  <i data-lucide="search" class="field-icon"></i>
+                  <input type="text" id="searchInput" placeholder="Buscar en casos pendientes (ID, supervisor, problema, equipo o técnico)..." oninput="renderTicketsTable()" />
                 </div>
-                <ul class="item-list" id="listCategories"></ul>
+                <select id="filterState" onchange="renderTicketsTable()">
+                  <option value="">Estados activos (Todos)</option>
+                </select>
+                <select id="filterPrio" onchange="renderTicketsTable()">
+                  <option value="">Todas las prioridades</option>
+                </select>
+                <button class="btn btn-outline" onclick="clearFilters()">
+                  <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+                  Limpiar
+                </button>
               </div>
 
-              <div>
-                <label style="margin-bottom:0.4rem;display:block;">2. Problemas por categoría</label>
-                <div class="inline-add">
-                  <select id="adminCatSelect" onchange="renderAdminProblems()"></select>
-                  <input type="text" id="newProbName" placeholder="Nuevo problema..." />
-                  <button class="btn btn-primary btn-sm" onclick="addProblem()">Agregar</button>
-                </div>
-                <ul class="item-list" id="listProblems"></ul>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ticket / Nivel</th>
+                      <th>Recepción / Espera</th>
+                      <th>Supervisor</th>
+                      <th>Problema Reportado</th>
+                      <th>Equipo / Puesto</th>
+                      <th>Prioridad</th>
+                      <th>Técnico IT</th>
+                      <th>Estado Activo</th>
+                      <th>Acciones Rápidas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ticketsTbody"></tbody>
+                </table>
               </div>
             </div>
           </div>
+
+          <!-- ==========================================
+               SUB-VISTA 2: HISTORIAL RESUELTOS POR IT
+               ========================================== -->
+          <div id="itTabHistory" class="hidden">
+            <div class="tech-stats-grid" id="techStatsContainer"></div>
+
+            <div class="card table-panel">
+              <div class="filters-bar">
+                <div class="input-icon-wrap">
+                  <i data-lucide="search" class="field-icon"></i>
+                  <input type="text" id="historySearchInput" placeholder="Buscar en historial por ID, solución, problema, supervisor o equipo..." oninput="renderResolvedHistory()" />
+                </div>
+                <select id="filterHistoryTech" onchange="renderResolvedHistory()">
+                  <option value="">Todos los técnicos IT</option>
+                </select>
+                <select id="filterHistoryPrio" onchange="renderResolvedHistory()">
+                  <option value="">Todas las prioridades</option>
+                </select>
+                <button class="btn btn-outline" onclick="clearHistoryFilters()">
+                  <i data-lucide="list-restart" style="width:14px;height:14px;"></i>
+                  Ver todos
+                </button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Resuelto por (IT)</th>
+                      <th>Fecha / Hora Solución</th>
+                      <th>Supervisor</th>
+                      <th>Problema / Equipo</th>
+                      <th>Solución Aplicada</th>
+                      <th>Estado Final</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               SUB-VISTA 3: CONFIGURACIÓN Y CATÁLOGOS IT
+               ========================================== -->
+          <div id="itTabAdmin" class="hidden">
+            <div class="admin-grid">
+              <!-- Cuentas de Acceso IT -->
+              <div class="card admin-card" style="grid-column: 1 / -1;">
+                <h3>
+                  <i data-lucide="key-round" style="width:18px;height:18px;color:var(--blue)"></i>
+                  Cuentas de Acceso y Técnicos IT (Inicio de Sesión por Correo)
+                </h3>
+                <div class="inline-add">
+                  <input type="text" id="newTechName" placeholder="Nombre visible (Ej: Carlos IT)" />
+                  <input type="email" id="newTechEmail" placeholder="correo@contactovitalllc.com" />
+                  <input type="password" id="newTechPass" placeholder="Contraseña de acceso" />
+                  <button class="btn btn-primary btn-sm" onclick="addITAccount()">
+                    <i data-lucide="user-plus" style="width:14px;height:14px;"></i>
+                    Crear cuenta IT
+                  </button>
+                </div>
+                <ul class="item-list" id="listTechnicians"></ul>
+              </div>
+
+              <!-- Supervisores -->
+              <div class="card admin-card">
+                <h3>
+                  <i data-lucide="users" style="width:18px;height:18px;color:var(--blue)"></i>
+                  Supervisores Autorizados
+                </h3>
+                <div class="inline-add">
+                  <input type="text" id="newSupName" placeholder="Nombre del supervisor" />
+                  <button class="btn btn-primary btn-sm" onclick="addCatalogItem('supervisors', 'newSupName')">Agregar</button>
+                </div>
+                <ul class="item-list" id="listSupervisors"></ul>
+              </div>
+
+              <!-- Prioridades -->
+              <div class="card admin-card">
+                <h3>
+                  <i data-lucide="flame" style="width:18px;height:18px;color:var(--blue)"></i>
+                  Niveles de Prioridad
+                </h3>
+                <div class="inline-add">
+                  <input type="text" id="newPrioName" placeholder="Nombre prioridad" />
+                  <select id="newPrioLevel" title="Nivel de urgencia (1 = más urgente)" style="max-width:155px;">
+                    <option value="1">Nivel 1 (Crítico)</option>
+                    <option value="2">Nivel 2 (Urgente)</option>
+                    <option value="3">Nivel 3 (Importante)</option>
+                    <option value="4" selected>Nivel 4 (Normal)</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" onclick="addPriorityItem()">Agregar</button>
+                </div>
+                <ul class="item-list" id="listPriorities"></ul>
+              </div>
+
+              <!-- Categorías y Problemas -->
+              <div class="card admin-card" style="grid-column: 1 / -1;">
+                <h3>
+                  <i data-lucide="folder-tree" style="width:18px;height:18px;color:var(--blue)"></i>
+                  Categorías y Catálogo de Problemas de Soporte
+                </h3>
+                <div class="form-grid">
+                  <div>
+                    <label style="margin-bottom:0.45rem;display:block;">1. Categorías principales</label>
+                    <div class="inline-add">
+                      <input type="text" id="newCatName" placeholder="Nueva categoría..." />
+                      <button class="btn btn-primary btn-sm" onclick="addCategory()">Crear categoría</button>
+                    </div>
+                    <ul class="item-list" id="listCategories"></ul>
+                  </div>
+
+                  <div>
+                    <label style="margin-bottom:0.45rem;display:block;">2. Problemas específicos por categoría</label>
+                    <div class="inline-add">
+                      <select id="adminCatSelect" onchange="renderAdminProblems()"></select>
+                      <input type="text" id="newProbName" placeholder="Nuevo problema..." />
+                      <button class="btn btn-primary btn-sm" onclick="addProblem()">Agregar</button>
+                    </div>
+                    <ul class="item-list" id="listProblems"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL DE ACCESO PRIVADO IT (CORREO Y CONTRASEÑA) -->
+  <!-- =========================================================================
+       MODAL DE ACCESO PRIVADO IT (CON ILUSTRACIÓN DE CREDENCIAL)
+       ========================================================================= -->
   <div id="loginModal" class="modal-backdrop hidden">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Iniciar Sesión — Departamento IT</h3>
+        <h3>
+          <i data-lucide="shield-check" style="width:19px;height:19px;color:var(--blue)"></i>
+          Acceso Departamento IT
+        </h3>
         <button class="btn btn-outline btn-sm" onclick="closeLoginModal()">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1rem;">
-          Ingrese con su correo corporativo y contraseña asignada para gestionar tickets de <strong>CONTACTO VITAL</strong>.
-        </p>
+        <div class="login-illustration-banner">
+          <!-- Ilustración Credencial IT Corporativa -->
+          <svg width="58" height="54" viewBox="0 0 58 54" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <rect x="4" y="8" width="50" height="38" rx="9" fill="#0B2545"/>
+            <rect x="10" y="16" width="16" height="16" rx="5" fill="#1D5B9B"/>
+            <circle cx="18" cy="22" r="3.2" fill="#FFFFFF"/>
+            <path d="M13 30C13 27.5 15.2 26 18 26C20.8 26 23 27.5 23 30" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <rect x="31" y="18" width="16" height="4" rx="2" fill="#FFFFFF"/>
+            <rect x="31" y="25" width="11" height="3.5" rx="1.75" fill="#93C5FD"/>
+            <circle cx="44" cy="37" r="6" fill="#16A34A"/>
+            <path d="M41.5 37L43.2 38.7L46.8 35.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.45;">
+            Ingrese con su correo corporativo autorizado para gestionar la cola de soporte de <strong>CONTACTO VITAL</strong>.
+          </p>
+        </div>
+
         <div id="loginErrorBox" class="login-error hidden"></div>
+
         <form onsubmit="loginIT(event)" class="form-grid" style="grid-template-columns:1fr;">
           <div class="form-group">
             <label for="itEmail">Correo electrónico IT *</label>
-            <input type="email" id="itEmail" required autocomplete="username" placeholder="usuario@contactovitalllc.com" />
+            <div class="input-icon-wrap">
+              <i data-lucide="mail" class="field-icon"></i>
+              <input type="email" id="itEmail" required autocomplete="username" placeholder="usuario@contactovitalllc.com" />
+            </div>
           </div>
+
           <div class="form-group">
             <label for="itPass">Contraseña *</label>
-            <input type="password" id="itPass" required autocomplete="current-password" placeholder="••••••••••••" />
+            <div class="input-icon-wrap">
+              <i data-lucide="key-round" class="field-icon"></i>
+              <input type="password" id="itPass" required autocomplete="current-password" placeholder="••••••••••••" />
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.25rem;">
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.35rem;padding:0.75rem;">
             <i data-lucide="log-in" style="width:16px;height:16px;"></i>
             Ingresar al Panel IT
           </button>
@@ -1079,7 +2350,9 @@
     </div>
   </div>
 
-  <!-- MODAL DETALLES, COMENTARIOS, SOLUCIÓN E HISTORIAL DEL TICKET -->
+  <!-- =========================================================================
+       MODAL INSPECTOR DE DETALLE, SOLUCIÓN, COMENTARIOS E HISTORIAL
+       ========================================================================= -->
   <div id="detailModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-header">
@@ -1087,6 +2360,28 @@
         <button class="btn btn-outline btn-sm" onclick="closeDetailModal()">✕</button>
       </div>
       <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL DIÁLOGO PERSONALIZADO (REEMPLAZA ALERT/PROMPT NATIVOS CON SOFT UI)
+       ========================================================================= -->
+  <div id="customDialogModal" class="modal-backdrop hidden" style="z-index:160;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="customDialogTitle">Confirmación</h3>
+        <button class="btn btn-outline btn-sm" onclick="resolveCustomDialog(null)">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="customDialogMessage" style="font-size:0.88rem;color:var(--text);margin-bottom:0.85rem;line-height:1.5;"></p>
+        <div id="customDialogInputWrap" class="hidden">
+          <input type="text" id="customDialogInput" />
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn-outline btn-sm" id="customDialogCancelBtn" onclick="resolveCustomDialog(null)">Cancelar</button>
+          <button class="btn btn-primary btn-sm" id="customDialogOkBtn" onclick="confirmCustomDialog()">Aceptar</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1127,6 +2422,12 @@
       active: true
     };
 
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
     function isAdmin() {
       return Boolean(
         itSession &&
@@ -1158,8 +2459,72 @@
       return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
     }
 
+    /* Sistema de Diálogos UI (Reemplazo limpio y no bloqueante para alert/prompt) */
+    let _dialogResolver = null;
+    let _dialogMode = "notice";
+
+    function openNoticeDialog(message, title = "Aviso del Sistema") {
+      return new Promise(resolve => {
+        _dialogMode = "notice";
+        _dialogResolver = resolve;
+        document.getElementById("customDialogTitle").textContent = title;
+        document.getElementById("customDialogMessage").textContent = message;
+        document.getElementById("customDialogInputWrap").classList.add("hidden");
+        document.getElementById("customDialogCancelBtn").classList.add("hidden");
+        document.getElementById("customDialogModal").classList.remove("hidden");
+        document.getElementById("customDialogOkBtn").focus();
+      });
+    }
+
+    function openPromptDialog(message, defaultValue = "", title = "Editar Información", inputType = "text") {
+      return new Promise(resolve => {
+        _dialogMode = "prompt";
+        _dialogResolver = resolve;
+        document.getElementById("customDialogTitle").textContent = title;
+        document.getElementById("customDialogMessage").textContent = message;
+        const wrap = document.getElementById("customDialogInputWrap");
+        const inp = document.getElementById("customDialogInput");
+        inp.type = inputType;
+        inp.value = defaultValue;
+        wrap.classList.remove("hidden");
+        document.getElementById("customDialogCancelBtn").classList.remove("hidden");
+        document.getElementById("customDialogModal").classList.remove("hidden");
+        setTimeout(() => {
+          inp.focus();
+          inp.select();
+        }, 30);
+      });
+    }
+
+    function confirmCustomDialog() {
+      const val = _dialogMode === "prompt"
+        ? document.getElementById("customDialogInput").value
+        : true;
+      resolveCustomDialog(val);
+    }
+
+    function resolveCustomDialog(result) {
+      document.getElementById("customDialogModal").classList.add("hidden");
+      if (_dialogResolver) {
+        const fn = _dialogResolver;
+        _dialogResolver = null;
+        fn(result);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const dlg = document.getElementById("customDialogModal");
+      if (dlg && !dlg.classList.contains("hidden")) {
+        if (e.key === "Escape") resolveCustomDialog(null);
+        if (e.key === "Enter" && _dialogMode === "prompt") {
+          e.preventDefault();
+          confirmCustomDialog();
+        }
+      }
+    });
+
     /* =========================================================================
-       2. DATOS INICIALES DEL SISTEMA
+       2. DATOS INICIALES DEL SISTEMA (100% COMPATIBLES)
        ========================================================================= */
     const INITIAL_DATA = {
       seq: 1005,
@@ -1321,7 +2686,6 @@
         if (!raw) return JSON.parse(JSON.stringify(INITIAL_DATA));
         const parsed = JSON.parse(raw);
 
-        // Garantizar que stiven@contactovitalllc.com sea siempre el único Admin activo
         let hasStiven = false;
         parsed.technicians = (parsed.technicians || []).map(t => {
           const isStiv = (t.email || "").toLowerCase() === ADMIN_EMAIL;
@@ -1378,14 +2742,14 @@
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       if (!box) return;
-      box.textContent = msg;
+      box.innerHTML = `<span class="live-dot" style="background:#38bdf8;box-shadow:none;"></span><span>${escapeHTML(msg)}</span>`;
       box.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3400);
     }
 
     /* =========================================================================
-       3. UTILIDADES DE FECHA Y HORA (ZONA HORARIA AMERICA/BOGOTA)
+       3. UTILIDADES DE FECHA, HORA Y FORMATO (AMERICA/BOGOTA)
        ========================================================================= */
     function formatBogotaDate(ts) {
       if (!ts) return "--";
@@ -1427,8 +2791,29 @@
       ));
     }
 
+    function getInitials(name) {
+      const clean = String(name || "IT").replace(/\(.*?\)/g, "").trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (!parts.length) return "IT";
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
     function isTicketResolvedOrClosed(t) {
       return t.status === "Resuelto" || t.status === "Cerrado";
+    }
+
+    function getStatusPillHTML(status) {
+      const map = {
+        "Nuevo": "st-nuevo",
+        "Pendiente": "st-pend",
+        "En proceso": "st-proceso",
+        "En espera": "st-espera",
+        "Resuelto": "st-resuelto",
+        "Cerrado": "st-resuelto"
+      };
+      const cls = map[status] || "st-pend";
+      return `<span class="status-pill ${cls}"><span class="st-dot"></span>${escapeHTML(status)}</span>`;
     }
 
     /* =========================================================================
@@ -1455,7 +2840,8 @@
         <div class="prio-option ${p.name === prioInput.value ? 'active' : ''}"
              data-level="${p.level}"
              onclick="selectPriority('${escapeHTML(p.name)}', this)">
-          ${escapeHTML(p.name)}
+          <span class="prio-dot"></span>
+          <span>${escapeHTML(p.name)}</span>
         </div>
       `).join("");
     }
@@ -1517,11 +2903,11 @@
       document.getElementById("confirmTicketId").textContent = ticketId;
       document.getElementById("confirmTicketMeta").innerHTML =
         `Registrado el <strong>${formatBogotaDate(now)}</strong> a las <strong>${formatBogotaTime(now)}</strong><br>` +
-        `${escapeHTML(catObj.name)} &rarr; ${escapeHTML(problem)} (${escapeHTML(priority)})`;
+        `<span style="color:var(--navy);font-weight:700;">${escapeHTML(catObj.name)}</span> &rarr; ${escapeHTML(problem)} &bull; Prioridad: <strong>${escapeHTML(priority)}</strong>`;
 
       document.getElementById("supervisorFormWrap").classList.add("hidden");
       document.getElementById("supervisorConfirmWrap").classList.remove("hidden");
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
     function resetSupervisorForm() {
@@ -1529,10 +2915,11 @@
       renderSupervisorForm();
       document.getElementById("supervisorConfirmWrap").classList.add("hidden");
       document.getElementById("supervisorFormWrap").classList.remove("hidden");
+      refreshIcons();
     }
 
     /* =========================================================================
-       5. AUTENTICACIÓN POR CORREO Y CONTRASEÑA + MODO TV
+       5. AUTENTICACIÓN POR CORREO Y CONTRASEÑA + NAVEGACIÓN Y MODO TV
        ========================================================================= */
     function handleAccessButton() {
       if (itSession) {
@@ -1544,6 +2931,7 @@
         if (errBox) errBox.classList.add("hidden");
         document.getElementById("loginModal").classList.remove("hidden");
         document.getElementById("itEmail").focus();
+        refreshIcons();
       }
     }
 
@@ -1591,7 +2979,7 @@
 
       closeLoginModal();
       showITPanel();
-      showToast(`Bienvenido, ${account.name}`);
+      showToast(`Bienvenido al Panel IT, ${account.name}`);
     }
 
     function logoutIT() {
@@ -1613,7 +3001,7 @@
           : `<i data-lucide="maximize-2" style="width:14px;height:14px;"></i><span>Modo Sala TV</span>`;
       }
       if (enabled && currentITTab !== "tickets") switchITTab("tickets");
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
     function showITPanel() {
@@ -1625,11 +3013,16 @@
 
       const pill = document.getElementById("activeUserPill");
       if (pill) {
-        pill.innerHTML = `<i data-lucide="user-check" style="width:14px;height:14px;"></i> ${escapeHTML(itSession.name)}`;
+        pill.innerHTML = `<i data-lucide="shield-check" style="width:14px;height:14px;color:var(--blue)"></i> ${escapeHTML(itSession.name)}`;
         pill.classList.remove("hidden");
       }
 
-      // La pestaña Configuración y Cuentas IT solo es visible para stiven@contactovitalllc.com
+      // Actualizar perfil en Sidebar
+      document.getElementById("sidebarUserInitials").textContent = getInitials(itSession.name);
+      document.getElementById("sidebarUserName").textContent = itSession.name;
+      document.getElementById("sidebarUserRole").textContent = adminMode ? "Administrador Único" : "Técnico Soporte IT";
+
+      // Pestaña Configuración exclusiva para stiven@contactovitalllc.com
       const tabAdminBtn = document.getElementById("tabBtnAdmin");
       if (tabAdminBtn) {
         tabAdminBtn.classList.toggle("hidden", !adminMode);
@@ -1640,24 +3033,29 @@
 
       const btn = document.getElementById("btnToggleAccess");
       if (btn) {
-        btn.innerHTML = `<i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span>Portal Supervisores</span>`;
+        btn.innerHTML = `<i data-lucide="arrow-left" style="width:15px;height:15px;"></i><span>Portal Supervisores</span>`;
       }
 
       populateFilterDropdowns();
       switchITTab(currentITTab);
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
     function goToPublicPortal() {
       document.body.classList.remove("tv-mode");
+      const btnTV = document.getElementById("btnTVMode");
+      if (btnTV) {
+        btnTV.classList.remove("active-tv");
+        btnTV.innerHTML = `<i data-lucide="maximize-2" style="width:14px;height:14px;"></i><span>Modo Sala TV</span>`;
+      }
       document.getElementById("viewIT").classList.add("hidden");
       document.getElementById("viewSupervisor").classList.remove("hidden");
       renderSupervisorForm();
       const btn = document.getElementById("btnToggleAccess");
       if (btn) {
-        btn.innerHTML = `<i data-lucide="lock" style="width:16px;height:16px;"></i><span>${itSession ? 'Volver a Panel IT' : 'Panel IT'}</span>`;
+        btn.innerHTML = `<i data-lucide="lock" style="width:15px;height:15px;"></i><span>${itSession ? 'Volver a Panel IT' : 'Panel IT'}</span>`;
       }
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     }
 
     function switchITTab(tab) {
@@ -1673,13 +3071,26 @@
       document.getElementById("tabBtnHistory").classList.toggle("active", tab === "history");
       document.getElementById("tabBtnAdmin").classList.toggle("active", tab === "admin");
 
-      if (tab === "tickets") renderITDashboard();
-      else if (tab === "history") renderResolvedHistory();
-      else if (tab === "admin" && isAdmin()) renderAdminCatalogs();
+      const heading = document.getElementById("workspaceHeading");
+      const subheading = document.getElementById("workspaceSubheading");
+      if (tab === "tickets") {
+        heading.innerHTML = `<i data-lucide="tv" style="width:20px;height:20px;color:var(--blue)"></i><span>Cola Activa de Soporte IT (Sala TV)</span>`;
+        subheading.textContent = "Casos abiertos ordenados automáticamente por nivel de urgencia y mayor tiempo de espera.";
+        renderITDashboard();
+      } else if (tab === "history") {
+        heading.innerHTML = `<i data-lucide="check-check" style="width:20px;height:20px;color:var(--ok)"></i><span>Historial de Casos Resueltos por IT</span>`;
+        subheading.textContent = "Registro auditado de soluciones aplicadas y métricas de productividad por cada especialista.";
+        renderResolvedHistory();
+      } else if (tab === "admin" && isAdmin()) {
+        heading.innerHTML = `<i data-lucide="sliders" style="width:20px;height:20px;color:var(--blue)"></i><span>Configuración y Cuentas del Sistema</span>`;
+        subheading.textContent = "Administración centralizada de cuentas IT, supervisores, niveles de prioridad y catálogo de fallas.";
+        renderAdminCatalogs();
+      }
+      refreshIcons();
     }
 
     /* =========================================================================
-       6. PANEL DE IT: COLA ACTIVA (SOLO CASOS NO RESUELTOS PARA PANTALLA TV)
+       6. PANEL DE IT: KPIs, GRÁFICOS ANALÍTICOS Y COLA ACTIVA
        ========================================================================= */
     function getPriorityLevel(prioName) {
       const found = state.priorities.find(p => p.name.toLowerCase() === String(prioName).toLowerCase());
@@ -1738,16 +3149,31 @@
     function updateTabCounters() {
       const openCount = state.tickets.filter(t => !isTicketResolvedOrClosed(t)).length;
       const resCount = state.tickets.filter(t => isTicketResolvedOrClosed(t)).length;
+      const total = openCount + resCount;
+      const rate = total > 0 ? Math.round((resCount / total) * 100) : 100;
+
       const bOpen = document.getElementById("badgeOpenCount");
       const bRes = document.getElementById("badgeResolvedCount");
       if (bOpen) bOpen.textContent = openCount;
       if (bRes) bRes.textContent = resCount;
+
+      // Actualizar widget de salud en Sidebar
+      const rateLbl = document.getElementById("sidebarRateLabel");
+      const rateBar = document.getElementById("sidebarRateBar");
+      const actLbl = document.getElementById("sidebarActiveLabel");
+      const solLbl = document.getElementById("sidebarSolvedLabel");
+      if (rateLbl) rateLbl.textContent = rate + "%";
+      if (rateBar) rateBar.style.width = rate + "%";
+      if (actLbl) actLbl.textContent = `${openCount} activos`;
+      if (solLbl) solLbl.textContent = `${resCount} resueltos`;
     }
 
     function renderITDashboard() {
       updateTabCounters();
       renderKPIs();
+      renderAnalyticsStrip();
       renderTicketsTable();
+      refreshIcons();
     }
 
     function renderKPIs() {
@@ -1755,20 +3181,100 @@
       const openTickets = all.filter(x => !isTicketResolvedOrClosed(x));
       const resolvedTickets = all.filter(x => isTicketResolvedOrClosed(x));
       const kpis = [
-        { label: "En Cola Activa (TV)", val: openTickets.length, cls: "" },
-        { label: "Nuevos", val: openTickets.filter(x => x.status === "Nuevo").length, cls: "kpi-new" },
-        { label: "Pendientes / Espera", val: openTickets.filter(x => x.status === "Pendiente" || x.status === "En espera").length, cls: "kpi-pend" },
-        { label: "En proceso", val: openTickets.filter(x => x.status === "En proceso").length, cls: "kpi-proc" },
-        { label: "Urgentes activos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 2).length, cls: "kpi-urg" },
-        { label: "Críticos activos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 1).length, cls: "kpi-crit" },
-        { label: "Historial Resueltos", val: resolvedTickets.length, cls: "kpi-res" }
+        { label: "En Cola Activa", val: openTickets.length, cls: "", icon: "layers" },
+        { label: "Nuevos", val: openTickets.filter(x => x.status === "Nuevo").length, cls: "kpi-new", icon: "sparkles" },
+        { label: "Pendiente / Espera", val: openTickets.filter(x => x.status === "Pendiente" || x.status === "En espera").length, cls: "kpi-pend", icon: "hourglass" },
+        { label: "En proceso", val: openTickets.filter(x => x.status === "En proceso").length, cls: "kpi-proc", icon: "cpu" },
+        { label: "Urgentes activos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 2).length, cls: "kpi-urg", icon: "alert-circle" },
+        { label: "Críticos activos", val: openTickets.filter(x => getPriorityLevel(x.priority) === 1).length, cls: "kpi-crit", icon: "flame" },
+        { label: "Total Resueltos", val: resolvedTickets.length, cls: "kpi-res", icon: "check-circle-2" }
       ];
       document.getElementById("kpiContainer").innerHTML = kpis.map(k => `
         <div class="kpi-card ${k.cls}">
-          <span>${k.label}</span>
+          <div class="kpi-top">
+            <span class="kpi-label">${k.label}</span>
+            <span class="kpi-icon-box"><i data-lucide="${k.icon}" style="width:15px;height:15px;"></i></span>
+          </div>
           <strong>${k.val}</strong>
         </div>
       `).join("");
+    }
+
+    function renderAnalyticsStrip() {
+      const container = document.getElementById("analyticsContainer");
+      if (!container) return;
+
+      const all = state.tickets;
+      const open = all.filter(x => !isTicketResolvedOrClosed(x));
+      const resolved = all.filter(x => isTicketResolvedOrClosed(x));
+      const totalOpen = open.length || 1;
+
+      const cCrit = open.filter(x => getPriorityLevel(x.priority) === 1).length;
+      const cUrg  = open.filter(x => getPriorityLevel(x.priority) === 2).length;
+      const cImp  = open.filter(x => getPriorityLevel(x.priority) === 3).length;
+      const cNorm = open.filter(x => getPriorityLevel(x.priority) >= 4).length;
+
+      const totalAll = all.length;
+      const rate = totalAll > 0 ? Math.round((resolved.length / totalAll) * 100) : 100;
+      const circumference = 2 * Math.PI * 24;
+      const strokeDash = `${(rate / 100) * circumference} ${circumference}`;
+
+      container.innerHTML = `
+        <div class="analytics-card">
+          <div class="analytics-head">
+            <h4><i data-lucide="bar-chart-3" style="width:15px;height:15px;color:var(--blue)"></i> Distribución de Criticidad en Cola</h4>
+            <span>${open.length} caso(s) abiertos</span>
+          </div>
+          <div class="stacked-bar">
+            ${open.length === 0
+              ? `<div class="stacked-seg" style="width:100%;background:var(--ok);"></div>`
+              : `
+                <div class="stacked-seg" style="width:${(cCrit / totalOpen) * 100}%;background:var(--crit);" title="Críticos: ${cCrit}"></div>
+                <div class="stacked-seg" style="width:${(cUrg / totalOpen) * 100}%;background:var(--urg);" title="Urgentes: ${cUrg}"></div>
+                <div class="stacked-seg" style="width:${(cImp / totalOpen) * 100}%;background:var(--imp);" title="Importantes: ${cImp}"></div>
+                <div class="stacked-seg" style="width:${(cNorm / totalOpen) * 100}%;background:var(--blue);" title="Normales: ${cNorm}"></div>
+              `
+            }
+          </div>
+          <div class="analytics-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--crit)"></i> Críticos (${cCrit})</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--urg)"></i> Urgentes (${cUrg})</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--imp)"></i> Importantes (${cImp})</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--blue)"></i> Normales (${cNorm})</span>
+          </div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-head">
+            <h4><i data-lucide="pie-chart" style="width:15px;height:15px;color:var(--ok)"></i> Cumplimiento Global IT</h4>
+            <span>${totalAll} tickets totales</span>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 60 60">
+              <circle cx="30" cy="30" r="24" fill="none" stroke="#E8EEF6" stroke-width="7"/>
+              <circle cx="30" cy="30" r="24" fill="none" stroke="#16A34A" stroke-width="7"
+                stroke-linecap="round" stroke-dasharray="${strokeDash}"/>
+            </svg>
+            <div class="donut-meta">
+              <strong>${rate}% Resueltos</strong>
+              <span>${resolved.length} cerrados con éxito &bull; ${open.length} en atención</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getEmptyQueueCartoonSVG() {
+      return `
+        <svg width="120" height="96" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto;display:block;">
+          <ellipse cx="60" cy="84" rx="44" ry="6" fill="#EFF6FF"/>
+          <rect x="28" y="20" width="64" height="46" rx="10" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.4"/>
+          <rect x="48" y="66" width="24" height="8" rx="2" fill="#DBE3EE"/>
+          <rect x="40" y="74" width="40" height="4" rx="2" fill="#0B2545"/>
+          <circle cx="60" cy="43" r="13" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.2"/>
+          <path d="M54.5 43.5L58.2 47.2L66 39.5" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
     }
 
     function renderTicketsTable() {
@@ -1796,7 +3302,17 @@
 
       const tbody = document.getElementById("ticketsTbody");
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2.6rem;color:var(--ok);font-weight:700;font-size:1rem;">✓ ¡Sin casos pendientes en cola! Todos los reportes han sido atendidos.</td></tr>`;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9">
+              <div class="empty-state-box">
+                ${getEmptyQueueCartoonSVG()}
+                <h4>¡Operación al día! Sin casos pendientes en cola</h4>
+                <p>Todos los reportes de soporte técnico han sido atendidos satisfactoriamente.</p>
+              </div>
+            </td>
+          </tr>
+        `;
         return;
       }
 
@@ -1829,25 +3345,32 @@
 
         return `
           <tr class="${rowClass}">
-            <td class="t-id">
-              ${escapeHTML(t.id)}
-              <span class="badge ${getPriorityBadgeClass(t.priority)}" style="display:block;margin-top:4px;text-align:center;">
+            <td>
+              <div class="t-id">${escapeHTML(t.id)}</div>
+              <span class="badge ${getPriorityBadgeClass(t.priority)}" style="margin-top:5px;">
                 ${escapeHTML(t.priority)}
               </span>
             </td>
             <td>
-              <strong>${formatBogotaDate(t.createdAt)}</strong>
+              <strong style="color:var(--navy);">${formatBogotaDate(t.createdAt)}</strong>
               <span class="t-sub">${formatBogotaTime(t.createdAt)}</span>
               <span class="elapsed-tag" title="Últ. act: ${formatBogotaTime(t.updatedAt)}">
                 Espera: ${formatDurationBetween(t.createdAt)}
               </span>
             </td>
-            <td><strong>${escapeHTML(t.supervisor)}</strong></td>
             <td>
-              <strong>${escapeHTML(t.problem)}</strong>
+              <span class="person-chip">
+                <span class="person-mini-avatar">${escapeHTML(getInitials(t.supervisor))}</span>
+                <span>${escapeHTML(t.supervisor)}</span>
+              </span>
+            </td>
+            <td>
+              <strong style="color:var(--navy);">${escapeHTML(t.problem)}</strong>
               <span class="t-sub">${escapeHTML(t.category)}</span>
             </td>
-            <td>${escapeHTML(t.equipment)}</td>
+            <td>
+              <span style="font-weight:600;color:var(--text);">${escapeHTML(t.equipment)}</span>
+            </td>
             <td>
               <select class="inline-select" ${adminMode ? '' : 'disabled title="Solo el Administrador puede cambiar la prioridad"'} onchange="quickUpdateTicket('${t.id}', 'priority', this.value)">
                 ${prioOptions}
@@ -1859,6 +3382,7 @@
               </select>
             </td>
             <td>
+              <div>${getStatusPillHTML(t.status)}</div>
               <select class="inline-select" ${techCanChangeStatus ? '' : 'disabled title="Caso asignado a otro técnico"'} onchange="quickUpdateTicket('${t.id}', 'status', this.value)">
                 ${statusOptions}
               </select>
@@ -1898,7 +3422,7 @@
       showToast(`Caso ${t.id} asignado a ${itSession.name}`);
     }
 
-    function quickUpdateTicket(id, field, newVal) {
+    async function quickUpdateTicket(id, field, newVal) {
       if (!itSession) return;
       const t = state.tickets.find(x => x.id === id);
       if (!t || t[field] === newVal) return;
@@ -1913,24 +3437,29 @@
         return;
       }
 
-      const now = Date.now();
       const labels = { priority: "Prioridad", technician: "Técnico", status: "Estado" };
       const oldVal = t[field] || "Sin asignar";
 
       if (field === "status" && (newVal === "Resuelto" || newVal === "Cerrado")) {
         if (!t.solution) {
-          const quickSol = prompt(`Registrar solución aplicada para cerrar ${t.id} (se moverá al Historial de ${t.technician || itSession.name}):`, "Caso solucionado satisfactoriamente.");
+          const quickSol = await openPromptDialog(
+            `Registre la solución aplicada para cerrar ${t.id} (se moverá al Historial de ${t.technician || itSession.name}):`,
+            "Caso solucionado satisfactoriamente.",
+            `Cerrar Ticket ${t.id}`
+          );
           if (quickSol === null) {
             renderTicketsTable();
             return;
           }
           t.solution = quickSol.trim() || "Caso solucionado.";
         }
+        const nowClose = Date.now();
         if (!t.technician) t.technician = itSession.name;
         t.resolvedBy = isAdmin() ? (t.technician || itSession.name) : itSession.name;
-        t.resolvedAt = now;
+        t.resolvedAt = nowClose;
       }
 
+      const now = Date.now();
       t[field] = newVal;
       t.updatedAt = now;
       t.history.push({
@@ -1944,7 +3473,7 @@
       renderITDashboard();
 
       if (field === "status" && (newVal === "Resuelto" || newVal === "Cerrado")) {
-        showToast(`✓ ${t.id} resuelto y movido al Historial de ${t.resolvedBy}`);
+        showToast(`Ticket ${t.id} resuelto y movido al Historial de ${t.resolvedBy}`);
       }
     }
 
@@ -1986,9 +3515,12 @@
         <div class="tech-stat-card ${selectedTech === techName ? 'selected' : ''}"
              onclick="selectHistoryTechCard('${escapeHTML(techName)}')"
              title="Clic para filtrar casos resueltos por ${escapeHTML(techName)}">
-          <div class="tech-stat-info">
-            <strong>${escapeHTML(techName)}</strong>
-            <span>Casos solucionados (Clic para filtrar)</span>
+          <div class="tech-stat-left">
+            <div class="avatar-circle">${escapeHTML(getInitials(techName))}</div>
+            <div class="tech-stat-info">
+              <strong>${escapeHTML(techName)}</strong>
+              <span>Casos solucionados</span>
+            </div>
           </div>
           <div class="tech-stat-num">${count}</div>
         </div>
@@ -1996,9 +3528,12 @@
 
       statsContainer.innerHTML = `
         <div class="tech-stat-card ${selectedTech === '' ? 'selected' : ''}" onclick="selectHistoryTechCard('')">
-          <div class="tech-stat-info">
-            <strong>Total Equipo IT</strong>
-            <span>Todos los casos resueltos</span>
+          <div class="tech-stat-left">
+            <div class="avatar-circle" style="background:var(--navy);color:#fff;border-color:var(--navy);">IT</div>
+            <div class="tech-stat-info">
+              <strong>Total Equipo IT</strong>
+              <span>Todos los casos resueltos</span>
+            </div>
           </div>
           <div class="tech-stat-num">${resolvedAll.length}</div>
         </div>
@@ -2020,7 +3555,17 @@
 
       const tbody = document.getElementById("historyTbody");
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--muted);">No hay casos resueltos que coincidan con el filtro actual.</td></tr>`;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-state-box">
+                ${getEmptyQueueCartoonSVG()}
+                <h4>Sin registros para el criterio seleccionado</h4>
+                <p>Ajuste los filtros superiores o seleccione "Ver todos" para consultar el historial completo.</p>
+              </div>
+            </td>
+          </tr>
+        `;
         return;
       }
 
@@ -2029,30 +3574,37 @@
         const endTs = t.resolvedAt || t.updatedAt;
         return `
           <tr>
-            <td class="t-id">
-              ${escapeHTML(t.id)}
-              <span class="badge ${getPriorityBadgeClass(t.priority)}" style="display:block;margin-top:4px;text-align:center;">
+            <td>
+              <div class="t-id">${escapeHTML(t.id)}</div>
+              <span class="badge ${getPriorityBadgeClass(t.priority)}" style="margin-top:5px;">
                 ${escapeHTML(t.priority)}
               </span>
             </td>
             <td>
-              <strong style="color:var(--navy);">${escapeHTML(who)}</strong>
-              <span class="resolved-tag">Tiempo atención: ${formatDurationBetween(t.createdAt, endTs)}</span>
+              <div class="person-chip">
+                <span class="person-mini-avatar">${escapeHTML(getInitials(who))}</span>
+                <span>${escapeHTML(who)}</span>
+              </div>
+              <div>
+                <span class="resolved-tag">Atención: ${formatDurationBetween(t.createdAt, endTs)}</span>
+              </div>
             </td>
             <td>
-              <strong>${formatBogotaDate(endTs)}</strong>
+              <strong style="color:var(--navy);">${formatBogotaDate(endTs)}</strong>
               <span class="t-sub">${formatBogotaTime(endTs)}</span>
             </td>
-            <td>${escapeHTML(t.supervisor)}</td>
             <td>
-              <strong>${escapeHTML(t.problem)}</strong>
+              <span style="font-weight:700;color:var(--navy);">${escapeHTML(t.supervisor)}</span>
+            </td>
+            <td>
+              <strong style="color:var(--navy);">${escapeHTML(t.problem)}</strong>
               <span class="t-sub">${escapeHTML(t.category)} &bull; ${escapeHTML(t.equipment)}</span>
             </td>
-            <td style="max-width:270px;">
+            <td style="max-width:270px;color:var(--text);">
               ${escapeHTML(t.solution || "Sin detalle de solución registrado.")}
             </td>
             <td>
-              <span class="resolved-tag">${escapeHTML(t.status)}</span>
+              ${getStatusPillHTML(t.status)}
             </td>
             <td>
               <div class="action-group">
@@ -2063,6 +3615,7 @@
           </tr>
         `;
       }).join("");
+      refreshIcons();
     }
 
     function reopenTicket(id) {
@@ -2081,7 +3634,7 @@
     }
 
     /* =========================================================================
-       8. MODAL DETALLE DEL TICKET: ATENDER, GUARDAR SOLUCIÓN Y QUITAR DE COLA
+       8. MODAL DETALLE DEL TICKET: ATENDER, GUARDAR SOLUCIÓN Y COMENTARIOS
        ========================================================================= */
     function openTicketDetail(id) {
       activeTicketId = id;
@@ -2094,22 +3647,29 @@
         ? adminMode
         : (adminMode || !t.technician || t.technician === itSession?.name);
 
-      document.getElementById("detailTitle").textContent = `Ticket ${t.id} — ${t.status}`;
+      document.getElementById("detailTitle").innerHTML = `
+        <i data-lucide="file-text" style="width:19px;height:19px;color:var(--blue)"></i>
+        <span>Ticket ${escapeHTML(t.id)}</span>
+        ${getStatusPillHTML(t.status)}
+      `;
+
       const body = document.getElementById("detailBody");
 
       const commentsHTML = t.comments.length
         ? t.comments.map(c => `
-            <div style="background:var(--bg);padding:0.6rem 0.8rem;border-radius:7px;margin-bottom:0.5rem;font-size:0.84rem;border:1px solid var(--border);">
-              <strong>${escapeHTML(c.author)}</strong>
-              <span style="color:var(--muted);font-size:0.75rem;margin-left:6px;">${formatBogotaDate(c.at)} ${formatBogotaTime(c.at)}</span>
-              <p style="margin-top:3px;">${escapeHTML(c.text)}</p>
+            <div class="comment-bubble">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+                <strong style="color:var(--navy);">${escapeHTML(c.author)}</strong>
+                <span style="color:var(--muted);font-size:0.74rem;">${formatBogotaDate(c.at)} • ${formatBogotaTime(c.at)}</span>
+              </div>
+              <p style="color:var(--text);">${escapeHTML(c.text)}</p>
             </div>
           `).join("")
-        : `<p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.6rem;">Sin comentarios registrados.</p>`;
+        : `<p style="font-size:0.83rem;color:var(--muted);margin-bottom:0.65rem;">Sin comentarios internos registrados todavía.</p>`;
 
       const historyHTML = [...t.history].reverse().map(h => `
         <li>
-          <span>${escapeHTML(h.action)}</span>
+          <span style="font-weight:600;color:var(--text);">${escapeHTML(h.action)}</span>
           <span class="history-time">${formatBogotaDate(h.at)} — ${formatBogotaTime(h.at)}</span>
         </li>
       `).join("");
@@ -2119,29 +3679,30 @@
           <div><strong>Supervisor</strong>${escapeHTML(t.supervisor)}</div>
           <div><strong>Categoría / Problema</strong>${escapeHTML(t.category)} &rarr; ${escapeHTML(t.problem)}</div>
           <div><strong>Equipo afectado</strong>${escapeHTML(t.equipment)}</div>
-          <div><strong>Prioridad / Estado</strong><span class="badge ${getPriorityBadgeClass(t.priority)}">${escapeHTML(t.priority)}</span> &bull; ${escapeHTML(t.status)}</div>
+          <div><strong>Prioridad</strong><span class="badge ${getPriorityBadgeClass(t.priority)}">${escapeHTML(t.priority)}</span></div>
           <div><strong>Fecha y Hora Recepción</strong>${formatBogotaDate(t.createdAt)} ${formatBogotaTime(t.createdAt)}</div>
           <div><strong>${isClosed ? 'Tiempo hasta Solución' : 'Tiempo en Espera'}</strong>${formatDurationBetween(t.createdAt, isClosed ? (t.resolvedAt || t.updatedAt) : Date.now())}</div>
           <div><strong>Técnico Asignado</strong>${escapeHTML(t.technician || "Sin asignar")}</div>
           <div><strong>Solucionado por</strong>${escapeHTML(t.resolvedBy || (isClosed ? t.technician : "Pendiente"))}</div>
         </div>
 
-        <div style="margin-bottom:1rem;">
+        <div style="margin-bottom:1.1rem;">
           <label>Descripción reportada por el supervisor</label>
-          <div style="background:#f8fafc;border:1px solid var(--border);padding:0.65rem 0.8rem;border-radius:8px;font-size:0.87rem;margin-top:0.25rem;">
+          <div style="background:var(--surface-soft);border:1px solid var(--border);padding:0.75rem 0.95rem;border-radius:12px;font-size:0.87rem;margin-top:0.3rem;color:var(--text);">
             ${escapeHTML(t.description || "Sin descripción adicional.")}
           </div>
         </div>
 
-        <div class="form-grid" style="margin-bottom:1.1rem;">
+        <div class="form-grid" style="margin-bottom:1.2rem;">
           <div class="form-group full">
-            <label for="solInput">Solución técnica aplicada</label>
+            <label for="solInput">Diagnóstico y solución técnica aplicada</label>
             ${canEditSolution ? `
-              <textarea id="solInput" placeholder="Describa qué se realizó para solucionar el caso...">${escapeHTML(t.solution)}</textarea>
-              <div style="display:flex;gap:0.55rem;margin-top:0.45rem;flex-wrap:wrap;">
+              <textarea id="solInput" placeholder="Describa qué acciones se realizaron para solucionar el incidente...">${escapeHTML(t.solution)}</textarea>
+              <div style="display:flex;gap:0.6rem;margin-top:0.55rem;flex-wrap:wrap;">
                 ${!isClosed ? `
                   <button class="btn btn-ok btn-sm" onclick="saveTicketSolution(true)">
-                    ✓ Guardar como Solucionado (Quitar de pendientes)
+                    <i data-lucide="check-circle-2" style="width:15px;height:15px;"></i>
+                    Guardar como Solucionado (Quitar de pendientes)
                   </button>
                 ` : ''}
                 <button class="btn btn-outline btn-sm" onclick="saveTicketSolution(false)">
@@ -2154,31 +3715,32 @@
                 ` : ''}
               </div>
             ` : `
-              <div style="background:#f8fafc;border:1px solid var(--border);padding:0.65rem 0.8rem;border-radius:8px;font-size:0.87rem;margin-top:0.25rem;">
+              <div style="background:var(--surface-soft);border:1px solid var(--border);padding:0.75rem 0.95rem;border-radius:12px;font-size:0.87rem;margin-top:0.3rem;">
                 ${escapeHTML(t.solution || "Sin solución registrada.")}
               </div>
             `}
           </div>
         </div>
 
-        <div style="margin-bottom:1.1rem;border-top:1px solid var(--border);padding-top:1rem;">
-          <label style="margin-bottom:0.45rem;display:block;">Comentarios de seguimiento</label>
+        <div style="margin-bottom:1.2rem;border-top:1px solid var(--border-subtle);padding-top:1.05rem;">
+          <label style="margin-bottom:0.5rem;display:block;">Comentarios de seguimiento interno</label>
           ${commentsHTML}
           ${(!isClosed || adminMode) ? `
-            <div class="inline-add" style="margin-top:0.5rem;margin-bottom:0;">
-              <input type="text" id="newCommentInput" placeholder="Escribir comentario interno o avance..." />
-              <button class="btn btn-outline btn-sm" onclick="addTicketComment()">Agregar comentario</button>
+            <div class="inline-add" style="margin-top:0.55rem;margin-bottom:0;">
+              <input type="text" id="newCommentInput" placeholder="Escribir nota técnica o avance..." />
+              <button class="btn btn-outline btn-sm" onclick="addTicketComment()">Agregar nota</button>
             </div>
           ` : ''}
         </div>
 
-        <div style="border-top:1px solid var(--border);padding-top:1rem;">
-          <label style="margin-bottom:0.6rem;display:block;">Historial de auditoría (America/Bogota)</label>
+        <div style="border-top:1px solid var(--border-subtle);padding-top:1.05rem;">
+          <label style="margin-bottom:0.65rem;display:block;">Historial de auditoría (America/Bogota)</label>
           <ul class="history-list">${historyHTML}</ul>
         </div>
       `;
 
       document.getElementById("detailModal").classList.remove("hidden");
+      refreshIcons();
     }
 
     function closeDetailModal() {
@@ -2206,7 +3768,7 @@
       renderITDashboard();
     }
 
-    function saveTicketSolution(markResolved) {
+    async function saveTicketSolution(markResolved) {
       if (!itSession || !activeTicketId) return;
       const t = state.tickets.find(x => x.id === activeTicketId);
       if (!t) return;
@@ -2220,7 +3782,7 @@
 
       const sol = document.getElementById("solInput").value.trim();
       if (markResolved && !sol) {
-        alert("Por favor escriba brevemente la solución aplicada antes de cerrar el caso.");
+        await openNoticeDialog("Por favor escriba brevemente la solución técnica aplicada antes de cerrar el caso.", "Solución requerida");
         document.getElementById("solInput").focus();
         return;
       }
@@ -2243,7 +3805,7 @@
         closeDetailModal();
         renderITDashboard();
         renderResolvedHistory();
-        showToast(`✓ Ticket ${t.id} solucionado y retirado de la pantalla de pendientes`);
+        showToast(`Ticket ${t.id} solucionado y retirado de pendientes`);
       } else {
         t.history.push({ action: `Avance de solución guardado por ${itSession.name}`, at: now });
         saveState();
@@ -2263,6 +3825,7 @@
       renderSimpleCatalog("supervisors", "listSupervisors");
       renderPrioritiesCatalog();
       renderCategoriesCatalog();
+      refreshIcons();
     }
 
     function renderITAccountsCatalog() {
@@ -2271,11 +3834,14 @@
         const isPrimaryAdmin = (item.email || "").toLowerCase() === ADMIN_EMAIL;
         return `
           <li class="${item.active ? '' : 'inactive'}">
-            <div>
-              <strong class="item-name">${escapeHTML(item.name)}</strong>
-              <span style="display:block;font-size:0.78rem;color:var(--muted);">
-                ${escapeHTML(item.email || "Sin correo configurado")} &bull; ${isPrimaryAdmin ? 'Administrador Único' : 'Técnico IT'}
-              </span>
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <span class="avatar-circle">${escapeHTML(getInitials(item.name))}</span>
+              <div>
+                <strong class="item-name" style="color:var(--navy);">${escapeHTML(item.name)}</strong>
+                <span style="display:block;font-size:0.77rem;color:var(--muted);">
+                  ${escapeHTML(item.email || "Sin correo configurado")} &bull; ${isPrimaryAdmin ? 'Administrador Único' : 'Técnico IT'}
+                </span>
+              </div>
             </div>
             <div class="item-actions">
               <button class="btn btn-outline btn-sm" onclick="editITAccount('${item.id}')">Editar / Clave</button>
@@ -2301,11 +3867,11 @@
       const pass = passInp.value;
 
       if (!name || !email || !pass) {
-        alert("Complete nombre, correo y contraseña para crear la cuenta IT.");
+        await openNoticeDialog("Complete nombre, correo y contraseña para crear la cuenta IT.", "Campos incompletos");
         return;
       }
       if (state.technicians.some(t => (t.email || "").toLowerCase() === email)) {
-        alert("Ya existe una cuenta IT registrada con ese correo.");
+        await openNoticeDialog("Ya existe una cuenta IT registrada con ese correo electrónico.", "Correo duplicado");
         return;
       }
 
@@ -2334,21 +3900,22 @@
       if (!item) return;
 
       const isPrimaryAdmin = (item.email || "").toLowerCase() === ADMIN_EMAIL;
-      const newName = prompt("Nombre visible del técnico IT:", item.name);
+      const newName = await openPromptDialog("Nombre visible del técnico IT:", item.name, "Editar Cuenta IT");
       if (!newName || !newName.trim()) return;
 
       let newEmail = item.email;
       if (!isPrimaryAdmin) {
-        const askedEmail = prompt("Correo de inicio de sesión:", item.email || "");
+        const askedEmail = await openPromptDialog("Correo de inicio de sesión:", item.email || "", "Correo Corporativo");
         if (!askedEmail || !askedEmail.trim()) return;
         if (askedEmail.trim().toLowerCase() === ADMIN_EMAIL) {
-          alert("Ese correo está reservado para el Administrador.");
+          await openNoticeDialog("Ese correo está reservado exclusivamente para el Administrador.", "Correo reservado");
           return;
         }
         newEmail = askedEmail.trim().toLowerCase();
       }
 
-      const newPass = prompt("Nueva contraseña (deje en blanco para conservar la actual):", "");
+      const newPass = await openPromptDialog("Nueva contraseña (deje en blanco para conservar la actual):", "", "Actualizar Contraseña", "password");
+      if (newPass === null) return;
 
       item.name = newName.trim();
       item.email = newEmail;
@@ -2372,7 +3939,7 @@
       const ul = document.getElementById(ulId);
       ul.innerHTML = state[type].map(item => `
         <li class="${item.active ? '' : 'inactive'}">
-          <span class="item-name">${escapeHTML(item.name)}</span>
+          <span class="item-name" style="font-weight:600;">${escapeHTML(item.name)}</span>
           <div class="item-actions">
             <button class="btn btn-outline btn-sm" onclick="editCatalogItem('${type}', '${item.id}')">Editar</button>
             <button class="btn ${item.active ? 'btn-danger' : 'btn-blue'} btn-sm" onclick="toggleCatalogItem('${type}', '${item.id}')">
@@ -2393,13 +3960,14 @@
       saveState();
       renderAdminCatalogs();
       renderSupervisorForm();
+      showToast(`Registro agregado: ${name}`);
     }
 
-    function editCatalogItem(type, id) {
+    async function editCatalogItem(type, id) {
       if (!requireAdmin()) return;
       const item = state[type].find(x => x.id === id);
       if (!item) return;
-      const nuevo = prompt("Editar nombre:", item.name);
+      const nuevo = await openPromptDialog("Editar nombre:", item.name, "Actualizar Registro");
       if (nuevo && nuevo.trim()) {
         item.name = nuevo.trim();
         saveState();
@@ -2408,12 +3976,12 @@
       }
     }
 
-    function toggleCatalogItem(type, id) {
+    async function toggleCatalogItem(type, id) {
       if (!requireAdmin()) return;
       const item = state[type].find(x => x.id === id);
       if (!item) return;
       if (type === "technicians" && (item.email || "").toLowerCase() === ADMIN_EMAIL) {
-        alert("La cuenta del Administrador principal no puede desactivarse.");
+        await openNoticeDialog("La cuenta del Administrador principal no puede desactivarse.", "Acción no permitida");
         return;
       }
       item.active = !item.active;
@@ -2428,7 +3996,10 @@
       const sorted = [...state.priorities].sort((a, b) => a.level - b.level);
       ul.innerHTML = sorted.map(p => `
         <li class="${p.active ? '' : 'inactive'}">
-          <span class="item-name"><strong>[N${p.level}]</strong> ${escapeHTML(p.name)}</span>
+          <span class="item-name">
+            <span class="badge ${getPriorityBadgeClass(p.name)}" style="margin-right:6px;">N${p.level}</span>
+            <strong>${escapeHTML(p.name)}</strong>
+          </span>
           <div class="item-actions">
             <button class="btn btn-outline btn-sm" onclick="editPriority('${p.id}')">Editar</button>
             <button class="btn ${p.active ? 'btn-danger' : 'btn-blue'} btn-sm" onclick="toggleCatalogItem('priorities', '${p.id}')">
@@ -2453,13 +4024,13 @@
       renderSupervisorForm();
     }
 
-    function editPriority(id) {
+    async function editPriority(id) {
       if (!requireAdmin()) return;
       const p = state.priorities.find(x => x.id === id);
       if (!p) return;
-      const newName = prompt("Nombre de la prioridad:", p.name);
+      const newName = await openPromptDialog("Nombre de la prioridad:", p.name, "Editar Prioridad");
       if (!newName || !newName.trim()) return;
-      const newLvl = prompt("Nivel de ordenamiento (1=Crítico, 2=Urgente, 3=Importante, 4=Normal):", p.level);
+      const newLvl = await openPromptDialog("Nivel de ordenamiento (1=Crítico, 2=Urgente, 3=Importante, 4=Normal):", String(p.level), "Nivel de Urgencia");
       p.name = newName.trim();
       if (newLvl && !isNaN(Number(newLvl))) p.level = Math.min(4, Math.max(1, Number(newLvl)));
       saveState();
@@ -2476,7 +4047,10 @@
 
       ul.innerHTML = state.categories.map(c => `
         <li class="${c.active ? '' : 'inactive'}">
-          <span class="item-name">${escapeHTML(c.name)} <small style="color:var(--muted)">(${c.problems.filter(p=>p.active).length} activos)</small></span>
+          <span class="item-name">
+            <strong>${escapeHTML(c.name)}</strong>
+            <small style="color:var(--muted);margin-left:4px;">(${c.problems.filter(p => p.active).length} activos)</small>
+          </span>
           <div class="item-actions">
             <button class="btn btn-outline btn-sm" onclick="editCategory('${c.id}')">Editar</button>
             <button class="btn ${c.active ? 'btn-danger' : 'btn-blue'} btn-sm" onclick="toggleCategory('${c.id}')">
@@ -2504,13 +4078,14 @@
       document.getElementById("adminCatSelect").value = newId;
       renderAdminProblems();
       renderSupervisorForm();
+      showToast(`Categoría creada: ${name}`);
     }
 
-    function editCategory(id) {
+    async function editCategory(id) {
       if (!requireAdmin()) return;
       const c = state.categories.find(x => x.id === id);
       if (!c) return;
-      const nuevo = prompt("Editar nombre de categoría:", c.name);
+      const nuevo = await openPromptDialog("Editar nombre de categoría:", c.name, "Editar Categoría");
       if (nuevo && nuevo.trim()) {
         c.name = nuevo.trim();
         saveState();
@@ -2534,7 +4109,7 @@
       const cat = state.categories.find(c => c.id === catId);
       const ul = document.getElementById("listProblems");
       if (!cat || !cat.problems.length) {
-        ul.innerHTML = `<li style="color:var(--muted);justify-content:center;">Sin problemas en esta categoría.</li>`;
+        ul.innerHTML = `<li style="color:var(--muted);justify-content:center;">Sin problemas registrados en esta categoría.</li>`;
         return;
       }
       ul.innerHTML = cat.problems.map(p => `
@@ -2562,14 +4137,15 @@
       saveState();
       renderCategoriesCatalog();
       renderSupervisorForm();
+      showToast(`Problema agregado a ${cat.name}`);
     }
 
-    function editProblem(catId, probId) {
+    async function editProblem(catId, probId) {
       if (!requireAdmin()) return;
       const cat = state.categories.find(c => c.id === catId);
       const prob = cat?.problems.find(p => p.id === probId);
       if (!prob) return;
-      const nuevo = prompt("Editar problema:", prob.name);
+      const nuevo = await openPromptDialog("Editar problema específico:", prob.name, "Editar Problema");
       if (nuevo && nuevo.trim()) {
         prob.name = nuevo.trim();
         saveState();
@@ -2590,7 +4166,7 @@
     }
 
     /* =========================================================================
-       10. INICIALIZACIÓN Y SINCRONIZACIÓN AUTOMÁTICA EN TIEMPO REAL PARA TV
+       10. INICIALIZACIÓN Y SINCRONIZACIÓN EN TIEMPO REAL PARA SALA TV
        ========================================================================= */
     document.addEventListener("DOMContentLoaded", () => {
       updateClock();
@@ -2614,7 +4190,7 @@
 
       renderSupervisorForm();
       if (itSession) showITPanel();
-      if (window.lucide) lucide.createIcons();
+      refreshIcons();
     });
   </script>
 </body>
